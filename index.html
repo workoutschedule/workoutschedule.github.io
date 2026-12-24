@@ -3,6 +3,11 @@
 <title>Workout day lookup</title>
 <meta name="claude:search" content="A workout calendar and training plan lookup for 2027 to 2029. Type or pick a date to see that day's session, training block, exercises, sets, reps, effort and rest. Red page with a month calendar whose days carry session letters. Also called a workout planner, gym schedule or lifting program calendar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Workouts">
+<meta name="theme-color" content="#c8102e">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1213);--ink:light-dark(#1d1416,#f6ecec);--soft:light-dark(#66575a,#c0adaf);--line:light-dark(#e3d8d9,#43302f);--red:light-dark(#c8102e,#8c0f23);--deep:light-dark(#a00b23,#6b0a1a);--hit:#ffd21f;--tint:light-dark(#fff3c4,#453a12)}
@@ -186,6 +191,7 @@ const long=n=>{const p=parts(n);return`${DAYS[p.w]}, ${MONTHS[p.m-1]} ${p.d}, ${
 {
 const $=i=>document.getElementById(i),html=(i,s)=>$(i).innerHTML=s;
 let cur,view,short=false;
+const home=()=>{const t=today();return t<MIN?CYCLES[0].start:Math.min(t,MAX)};
 const isWork=n=>['session','test'].includes(lookup(n).kind);
 const nextWork=n=>{for(let i=n+1;i<=MAX;i++)if(isWork(i))return i;return null};
 const row=(b,n,s,e)=>`<div class="ex"><span class="badge">${b}</span><span class="name">${n}</span><span class="sets">${s}</span><span class="eff">${e}</span></div>`;
@@ -229,7 +235,8 @@ function show(n,keep){
   const sprint=r.kind==='before'||r.kind==='test'&&p.w!==4||'AC'.includes(r.s||'-'),lift=r.kind==='before'||r.kind==='test'&&p.w!==6||'ABC'.includes(r.s||'-');
   html('wl',[...WU,...(sprint?[SPR]:[]),...(lift?[RAMP]:[])].map(x=>`<li>${x}</li>`).join(''));
   month();if(!keep)$('msg').textContent='';
-  try{history.replaceState(null,'','#'+iso(n))}catch{}
+  // The default day keeps a plain address, so a home screen shortcut follows the current day
+  try{history.replaceState(null,'',n===home()?location.pathname+location.search:'#'+iso(n))}catch{}
 }
 html('mon',MONTHS.map((m,i)=>`<option value="${i+1}">${m}</option>`).join(''));
 $('ask').addEventListener('submit',e=>{e.preventDefault();const n=parse($('q').value,parts(cur).y);
@@ -248,8 +255,8 @@ if(innerWidth<=660)$('cal').open=false;
 const hot=window.claude?.hot;
 const start=d=>{short=!!d?.short;if(d?.q)$('q').value=d.q;const t=today(),n=d?.cur??fromHash();
   if(n!=null)show(n);
-  else if(t<MIN){show(CYCLES[0].start,true);$('msg').textContent='Showing your first session.'}
-  else show(Math.min(t,MAX))};
+  else if(t<MIN){show(home(),true);$('msg').textContent='Showing your first session.'}
+  else show(home())};
 hot?.snapshot?.(()=>({cur,short,q:$('q').value}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }
