@@ -11,56 +11,86 @@ if(/^#\d{4}-\d\d-\d\d$/.test(location.hash))location.replace('calendar.html'+loc
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Workouts">
-<meta name="theme-color" content="#c8102e">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<meta name="theme-color" content="#050506">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1213);--ink:light-dark(#1d1416,#f6ecec);--soft:light-dark(#66575a,#c0adaf);--line:light-dark(#e3d8d9,#43302f);--red:light-dark(#c8102e,#8c0f23);--deep:light-dark(#a00b23,#6b0a1a);--hit:#ffd21f;--tint:light-dark(#fff3c4,#453a12);--link:light-dark(#a00b23,#ff9aa8)}
+:root{color-scheme:dark;--bg:#050506;--ink:#f4f4f5;--soft:#a6a6ac;--line:#2a2a2e;--field:#121214}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
-h1,h2,h3,.sets{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.08;margin:0}
-p{margin:0}button,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--link)}
-:focus-visible{outline:3px solid var(--hit);outline-offset:2px}main :focus-visible{outline-color:var(--red)}
-.wrap{max-width:1000px;margin:auto;padding:0 max(16px,4vw)}
-header{background:var(--red);color:#fff;padding:20px 0 28px}
-.site{font-weight:600}
-.phases,.days{display:grid;gap:4px;margin-top:14px}
-.phases{grid-template-columns:repeat(3,1fr);max-width:520px}.days{grid-template-columns:repeat(7,1fr)}
-header button{border:0;border-radius:6px;background:var(--deep);color:#fff;min-height:48px;padding:4px;font-weight:600;line-height:1.2}
-header button:hover{box-shadow:inset 0 0 0 2px #fff}
-header button[aria-pressed=true]{background:var(--hit);color:#1d1416}
-.days button.rest:not([aria-pressed=true]){background:none}
-.days small{display:block;font-weight:500;font-size:13px;min-height:16px}
-h1{font-size:clamp(34px,6vw,52px);margin:22px 0 6px}
-main{padding:24px 0 48px}
-.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 20px;margin-bottom:20px}
-.controls label{font-weight:600;font-size:15px}
-.controls select{display:block;width:100%;height:46px;margin-top:4px;padding:0 10px;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg);font-weight:500}
-.chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}.chk input{width:22px;height:22px;accent-color:var(--red)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,Futura,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:500;line-height:1.12;text-wrap:balance}
+button,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink);text-underline-offset:3px;text-decoration-color:#77777d}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
 [hidden]{display:none!important}
-h2{font-size:30px}
-.note{background:var(--tint);padding:12px 16px;border-radius:6px;margin:12px 0}.note ul{margin:4px 0 0;padding-left:20px}
-.step{margin:14px 0}
-.ex{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2px 24px;border-top:1px solid var(--line);padding:13px 0}
-.ex h3{font:600 19px/1.3 Barlow,system-ui,sans-serif}.sets{font-size:25px;font-weight:700}
-.ex p{color:var(--soft)}
-#guide{margin-top:40px}
+.wrap{max-width:1000px;margin:auto;padding:0 max(18px,4vw)}
+header{position:relative;padding:28px 0 12px;isolation:isolate}
+#stars{position:absolute;inset:0;width:100%;height:calc(100% + 160px);z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,36vw,380px);grid-template-rows:auto 1fr;column-gap:32px}
+.site{font-size:18px;color:var(--soft);max-width:12em;line-height:1.3}
+.now{align-self:end;padding-bottom:16px}
+#moon{grid-column:2;grid-row:1/3;width:100%;aspect-ratio:1;display:block;filter:drop-shadow(0 0 44px #ffffff1f)}
+h1{font-size:clamp(38px,6.2vw,68px);letter-spacing:-.02em;margin-bottom:10px}
+/* Solid backing keeps stars from reading as punctuation beside small text */
+#meta{color:var(--soft);font-size:18px;width:fit-content;background:var(--bg);box-shadow:0 0 8px 6px var(--bg)}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border:1px solid #3a3a40;border-radius:999px;background:#0b0b0dcc}
+.phases button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:6px 10px;border:0;border-radius:999px;background:none;color:var(--soft);line-height:1.15;text-align:left}
+.phases svg{width:26px;height:26px;flex:none}
+.phases b{display:block;font-weight:500;color:var(--ink)}.phases button:hover{color:var(--ink)}
+.phases button[aria-pressed=true]{background:#f4f4f5;color:#4a4a50}.phases button[aria-pressed=true] b{color:#050506}
+/* The week as one orbit: solid bodies are training days, open rings are rest */
+.days{display:grid;grid-template-columns:repeat(7,1fr);margin-top:22px;position:relative;background:linear-gradient(transparent 20%,var(--bg) 55%)}
+.days::before{content:"";position:absolute;left:7.14%;right:7.14%;top:22px;height:1px;background:#4a4a50}
+.days button{position:relative;border:0;background:none;padding:0 0 6px;min-height:84px;color:var(--soft);line-height:1.2;font-weight:500}
+.days i{display:grid;place-items:center;height:44px;margin-bottom:4px}
+.days i::before{content:"";width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 68% 32%,#fff,#a2a2a8 55%,#55555b);transition:width .25s,height .25s}
+.days .rest i::before{width:11px;height:11px;background:var(--bg);box-shadow:0 0 0 1.5px #77777d}
+.days button:hover{color:var(--ink)}.days button:hover i::before{width:22px;height:22px}
+.days button[aria-pressed=true]{color:var(--ink)}
+.days button[aria-pressed=true] i::before{width:32px;height:32px;box-shadow:0 0 0 5px var(--bg),0 0 0 6px #fff,0 0 30px #ffffff59}
+.days small{display:block;font-weight:400;font-size:14px}
+main{padding:24px 0 0;position:relative}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px;margin-bottom:20px}
+.controls label{font-size:15px;color:var(--soft)}
+.controls select{display:block;width:100%;height:48px;margin-top:5px;padding:0 38px 0 14px;border:1px solid #6a6a70;border-radius:10px;color:var(--ink);font-size:17px;appearance:none;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.controls select:hover{border-color:#fff}
+.chk{display:inline-flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.chk input{appearance:none;width:22px;height:22px;margin:0;border:1.5px solid #8a8a90;border-radius:50%;display:grid;place-items:center}
+.chk input:checked{background:#fff;border-color:#fff}.chk input:checked::before{content:"";width:6px;height:11px;border:solid #050506;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+h2{font-size:34px;letter-spacing:-.01em}
+.note{background:var(--field);border:1px solid var(--line);padding:16px 20px;border-radius:14px;margin:14px 0}.note ul{margin:6px 0 0;padding-left:20px}
+.step{margin:14px 0;color:var(--soft);max-width:75ch}.step b{font-weight:500;color:var(--ink)}
+.ex{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 32px;border-top:1px solid var(--line);padding:20px 0}
+.ex h3{font-size:22px}.ex p{color:var(--soft)}
+.dose{grid-column:2;grid-row:1/3}.ex .sets{font-size:32px;font-weight:500;line-height:1;letter-spacing:-.01em;color:var(--ink);margin-bottom:6px}
+#guide{margin-top:64px}
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;font-size:18px;min-height:52px;display:flex;align-items:center;list-style:none}
+summary{cursor:pointer;font-size:20px;min-height:60px;padding:12px 0;line-height:1.25;display:flex;align-items:center;gap:16px;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::before{content:"+";width:1.3em;font-size:22px;flex:none}details[open]>summary::before{content:"–"}
-.in{padding:0 0 22px;max-width:80ch}.in>*+*{margin-top:12px}.in h3{font-size:22px;margin-top:20px}.in ul,.in ol{padding-left:22px;margin-bottom:0}.in li+li{margin-top:5px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}
-footer{margin-top:28px;color:var(--soft)}
-@media(max-width:660px){.controls,.ex{grid-template-columns:minmax(0,1fr)}
+summary::before{content:"";width:13px;height:13px;flex:none;border-radius:50%;border:1.5px solid #a6a6ac}
+summary:hover::before{border-color:#fff}details[open]>summary::before{background:#fff;border-color:#fff}
+.in{padding:0 0 28px;max-width:80ch;color:#cfcfd3}.in b,.in h3{color:var(--ink);font-weight:500}.in>*+*{margin-top:12px}.in h3{font-size:22px;margin-top:24px}.in ul,.in ol{padding-left:22px;margin-bottom:0}.in li+li{margin-top:6px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--ink)}td:first-child{color:var(--ink)}
+/* Closing horizon: the lit edge of a planet */
+footer{position:relative;margin-top:72px;height:230px;overflow:hidden;text-align:center;padding-top:130px;isolation:isolate}
+footer::before{content:"";position:absolute;z-index:-1;left:50%;top:76px;width:max(1700px,150vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#050506;box-shadow:inset 0 2px 1px #ffffffd9,inset 0 14px 40px #ffffff30,0 -6px 50px #ffffff24}
+@media(max-width:660px){
+header{padding-top:20px}
+.hero{grid-template-columns:minmax(0,1fr) 176px;grid-template-rows:auto auto;column-gap:12px}
+#moon{grid-row:1;margin-right:-14px}.now{grid-column:1/3;padding:10px 0 0}
+.phases{margin-top:22px}.phases button{gap:8px;font-size:14px;padding:6px 4px}.phases b{font-size:15px}.phases svg{width:20px;height:20px}
+.controls,.ex{grid-template-columns:minmax(0,1fr)}.ex{grid-template-rows:none;gap:8px}.dose{grid-column:1;grid-row:auto}
+.controls{gap:12px}.days small{font-size:13px}
 thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-tr,td{display:block}tr{border-bottom:1px solid var(--line);padding:10px 0}td{border:0;padding:2px 0}
-td:first-child{font-weight:600}td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}}
+tr,td{display:block}tr{border-bottom:1px solid var(--line);padding:12px 0}td{border:0;padding:2px 0}
+td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}}
+@media(max-width:360px){.phases svg{display:none}.phases button{text-align:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="wrap">
-<p class="site">Strength, conditioning and basketball</p>
+<header><canvas id="stars" aria-hidden="true"></canvas><div class="wrap">
+<div class="hero"><p class="site">Strength, conditioning and basketball</p>
+<canvas id="moon" width="560" height="560" aria-hidden="true"></canvas>
+<div class="now"><h1 id="title"></h1><p id="meta"></p></div></div>
 <div class="phases" id="phases" role="group" aria-label="Phase"></div>
 <div class="days" id="days" role="group" aria-label="Day"></div>
-<h1 id="title"></h1><p id="meta"></p>
 </div></header>
 <main><div class="wrap">
 <div class="controls" id="controls">
@@ -70,7 +100,7 @@ td:first-child{font-weight:600}td:not(:first-child)::before{content:attr(data-l)
 </div>
 <div id="out" aria-live="polite"></div>
 
-<section id="guide"><h2 style="margin-bottom:12px">Program guide</h2>
+<section id="guide"><h2 style="margin-bottom:18px">Program guide</h2>
 <details><summary>Safety and knee rules</summary><div class="in">
 <p><b>Stop all exercise and get emergency help</b> for chest pain, fainting or severe breathlessness.</p>
 <p><b>Stop leg training and basketball and get seen promptly</b> for swelling, locking, buckling, a limp, trouble bearing weight, or hip, groin or thigh pain.</p>
@@ -143,8 +173,50 @@ td:first-child{font-weight:600}td:not(:first-child)::before{content:attr(data-l)
 <p>Most of these were checked as abstracts or summaries, not full papers. Several of the meta-analyses mainly studied adults, healthy youth or trained athletes, so they support the general approach and can’t predict your exact results.</p>
 <p><b>Limited evidence or coaching judgment:</b> exact phase lengths, readiness checks, weekly jump limits, the timing of easier weeks, and how to split time between qualities.</p></div></details>
 </section>
-<footer><a href="calendar.html">Earlier workout calendar, 2027–2029</a></footer>
-</div></main>
+</div>
+<footer><a href="calendar.html">Earlier workout calendar, 2027–2029</a></footer></main>
+<script>
+// Sky: drawn once at load, no image files. The moon's lit side follows the program phase
+{
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sc=document.getElementById('stars');let size='';
+const stars=()=>{const w=sc.clientWidth,h=sc.clientHeight,k=Math.min(devicePixelRatio||1,2);if(size===w+'x'+h)return;size=w+'x'+h;
+ sc.width=w*k;sc.height=h*k;const g=sc.getContext('2d');g.scale(k,k);seed=11;
+ // A faint diagonal band, denser with stars, like the Milky Way
+ for(let i=0,n=w*h/900;i<n;i++){const band=rnd()<.55,x=rnd()*w,y=band?h*(.95-.9*x/w)+(rnd()+rnd()+rnd()-1.5)*h*.42:rnd()*h,b=rnd()**5;
+  g.globalAlpha=.16+b*.8;g.fillStyle='#fff';g.beginPath();g.arc(x,y,.4+b*1.1,0,7);g.fill()}};
+new ResizeObserver(stars).observe(sc); // title length changes the header height too
+
+const N=560,R=N/2-4,mc=document.getElementById('moon'),mg=mc.getContext('2d'),H=new Float32Array(N*N),A=new Float32Array(N*N);
+const hash=(x,y,z)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(z,2147483647-58);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967295};
+const sm=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+const noise=(x,y,z)=>{const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),u=sm(x-X),v=sm(y-Y),w=sm(z-Z);
+ const f=k=>mix(mix(hash(X,Y,k),hash(X+1,Y,k),u),mix(hash(X,Y+1,k),hash(X+1,Y+1,k),u),v);return mix(f(Z),f(Z+1),w)};
+const fbm=(x,y,z,o)=>{let s=0,a=.5;for(;o--;a/=2,x*=2.03,y*=2.03,z*=2.03)s+=a*noise(x,y,z);return s};
+const at=(i,j)=>{const x=(i-N/2+.5)/R,y=(j-N/2+.5)/R,q=1-x*x-y*y;return q>0?[x,y,Math.sqrt(q)]:null};
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){const p=at(i,j);if(!p)continue;const[x,y,z]=p,k=j*N+i;
+ const sea=Math.min(1,Math.max(0,(fbm(x*1.7+9,y*1.7+4,z*1.7+2,4)-.44)*7)); // dark plains
+ H[k]=fbm(x*7+20,y*7+20,z*7+20,4)*.035*(1-.6*sea);A[k]=.96-.42*sea+(fbm(x*5+3,y*5+8,z*5+5,3)-.45)*.3}
+for(let c=0;c<230;c++){const a=rnd()*6.283,d=Math.sqrt(rnd())*.97,cx=Math.cos(a)*d,cy=Math.sin(a)*d,cz=Math.sqrt(1-d*d),r=.013+.12*rnd()**5,e=r*1.9;
+ for(let j=Math.max(0,((cy-e)*R+N/2)|0);j<Math.min(N,(cy+e)*R+N/2);j++)for(let i=Math.max(0,((cx-e)*R+N/2)|0);i<Math.min(N,(cx+e)*R+N/2);i++){
+  const p=at(i,j);if(!p)continue;const t=Math.hypot(p[0]-cx,p[1]-cy,p[2]-cz)/r;if(t>1.9)continue;
+  H[j*N+i]+=r*(t<1?.24*(t*t-1)+.07:.07*(1-(t-1)/.9)**2);if(t<1)A[j*N+i]*=.93}}
+// Surface normals from sphere plus height, kept for relighting
+const V=new Float32Array(N*N*3),E=new Float32Array(N*N);
+for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const p=at(i,j);if(!p)continue;const k=j*N+i,f=R*.5*Math.min(1,p[2]*3);
+ const gx=(H[k+1]-H[k-1])*f,gy=(H[k+N]-H[k-N])*f,x=p[0]-gx,y=p[1]-gy,z=p[2],l=Math.hypot(x,y,z);
+ V[3*k]=x/l;V[3*k+1]=y/l;V[3*k+2]=z/l;E[k]=Math.min(1,(1-Math.hypot(p[0],p[1]))*R)}
+const img=mg.createImageData(N,N),D=img.data;
+const light=a=>{const lx=Math.sin(a)*.95,ly=-Math.sin(a)*.31,lz=Math.cos(a);
+ for(let k=0;k<N*N;k++){if(!E[k])continue;const n=V[3*k]*lx+V[3*k+1]*ly+V[3*k+2]*lz,q=n>0?Math.pow(n,.62)*A[k]:0,c=255*Math.min(1,.035*A[k]+q*1.06);
+  D[4*k]=D[4*k+1]=D[4*k+2]=c;D[4*k+3]=255*E[k]}
+ mg.putImageData(img,0,0)};
+const ANGLE={1:2.02,2:1.5,3:.42};let cur=null,raf;
+window.moonPhase=p=>{const to=ANGLE[p];cancelAnimationFrame(raf);if(cur===null||still){light(cur=to);return}if(cur===to)return;
+ const from=cur,t0=performance.now(),go=t=>{const u=Math.min(1,Math.max(0,(t-t0)/900));light(cur=mix(from,to,sm(u)));if(u<1)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)};
+}
+</script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -214,6 +286,8 @@ document.querySelectorAll('[data-t]').forEach(e=>{const[h,...rows]=T[e.dataset.t
 const list=p=>CHECKS[p].map(x=>`<li>${x}</li>`).join('');
 document.querySelectorAll('[data-c]').forEach(e=>e.innerHTML=list(e.dataset.c));
 
+// Crescent, half and full moon for the three phases
+const ICON=Object.fromEntries([[1,'M12 2a10 10 0 0 1 0 20A6 10 0 0 0 12 2'],[2,'M12 2a10 10 0 0 1 0 20z'],[3,'M12 2a10 10 0 0 1 0 20a10 10 0 0 1 0-20z']].map(([p,d])=>[p,`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-opacity=".6"/><path fill="currentColor" d="${d}"/></svg>`]));
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ORDER=[1,2,3,4,5,6,0];
 // Phase and week are remembered on this device; knee, feel and short reset each visit
 const store={get(){try{return JSON.parse(localStorage.getItem('program'))||{}}catch{return{}}},set(v){try{localStorage.setItem('program',JSON.stringify(v))}catch{}}};
@@ -243,7 +317,8 @@ function setCount(e){
 function row(e,d){
  const eff=e.rir||(st.phase===1&&d.lift?(st.week==='early'?'RIR 4':'RIR 3'):'');
  const more=[eff,e.rest&&(/between/.test(e.rest)?e.rest:'rest '+e.rest)].filter(Boolean).join(', ');
- return`<div class="ex"><div><h3>${e.n}</h3>${e.t?`<p>${e.t}.</p>`:''}${e.p?`<p>Purpose: ${e.p.toLowerCase()}.</p>`:''}${e.w?`<p>Swap: ${e.w.toLowerCase()}.</p>`:''}</div><div><p class="sets" style="color:inherit">${setCount(e)}${e.r}</p>${more?`<p>${more[0]===more[0].toUpperCase()?more:more[0].toUpperCase()+more.slice(1)}</p>`:''}</div></div>`;
+ const how=(e.t?`<p>${e.t}.</p>`:'')+(e.p?`<p>Purpose: ${e.p.toLowerCase()}.</p>`:'')+(e.w?`<p>Swap: ${e.w.toLowerCase()}.</p>`:'');
+ return`<div class="ex"><h3>${e.n}</h3><div class="dose"><p class="sets">${setCount(e)}${e.r}</p>${more?`<p>${more[0].toUpperCase()+more.slice(1)}</p>`:''}</div>${how&&`<div>${how}</div>`}</div>`;
 }
 function body(d){
  const note=s=>`<div class="note">${s}</div>`;
@@ -264,8 +339,8 @@ function body(d){
 }
 function render(){
  const P=PLAN[st.phase],d=P.days[st.day],now=new Date().getDay();
- $('phases').innerHTML=[1,2,3].map(p=>`<button data-v="${p}" aria-pressed="${p===st.phase}">Phase ${p}<br>${PLAN[p].name}</button>`).join('');
- $('days').innerHTML=ORDER.map(i=>`<button data-v="${i}" class="${P.days[i]?'':'rest'}" aria-pressed="${i===st.day}" aria-label="${DAYS[i]}${i===now?', today':''}, ${P.days[i]?.t??'recovery'}">${DAYS[i].slice(0,3)}<small>${P.days[i]?.l??'Rest'}</small></button>`).join('');
+ $('phases').innerHTML=[1,2,3].map(p=>`<button data-v="${p}" aria-pressed="${p===st.phase}">${ICON[p]}<span>Phase ${p}<b>${PLAN[p].name}</b></span></button>`).join('');
+ $('days').innerHTML=ORDER.map(i=>`<button data-v="${i}" class="${P.days[i]?'':'rest'}" aria-pressed="${i===st.day}" aria-label="${DAYS[i]}${i===now?', today':''}, ${P.days[i]?.t??'recovery'}"><i></i>${DAYS[i].slice(0,3)}<small>${P.days[i]?.l??'Rest'}</small></button>`).join('');
  $('title').textContent=d?d.t:'Recovery day';
  $('meta').textContent=[DAYS[st.day]+(st.day===now?' (today)':''),d?.m].filter(Boolean).join('. ')+'.';
  // Phase 3 has no lighter first two weeks
@@ -274,6 +349,7 @@ function render(){
  $('week').value=st.week;$('knee').value=st.knee;$('feel').value=st.feel;
  $('controls').hidden=!d;
  $('out').innerHTML=body(d);
+ window.moonPhase?.(st.phase);
  store.set({phase:st.phase,week:st.week});
 }
 for(const[id,key]of[['phases','phase'],['days','day']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;
