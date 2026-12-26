@@ -11,96 +11,111 @@ if(/^#\d{4}-\d\d-\d\d$/.test(location.hash))location.replace('calendar.html'+loc
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Workouts">
-<meta name="theme-color" content="#050506">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<meta name="theme-color" content="#050507">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#050506;--ink:#f4f4f5;--soft:#a6a6ac;--line:#2a2a2e;--field:#121214}
+:root{color-scheme:dark;--void:#050507;--ink:#f1f1f3;--soft:#adadb4;--glass:rgba(15,15,19,.56);--edge:rgba(235,235,245,.17);--hair:rgba(240,240,245,.11);
+--disp:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,Futura,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:500;line-height:1.12;text-wrap:balance}
-button,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink);text-underline-offset:3px;text-decoration-color:#77777d}a:hover{text-decoration-color:currentColor}
+html{scroll-behavior:smooth;scroll-padding-top:108px;background:var(--void)}
+body{margin:0;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--disp);font-weight:500;line-height:1.1;text-wrap:balance}
+button,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink);text-underline-offset:3px;text-decoration-color:#808087}a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 [hidden]{display:none!important}
-.wrap{max-width:1000px;margin:auto;padding:0 max(18px,4vw)}
-header{position:relative;padding:28px 0 12px;isolation:isolate}
-#stars{position:absolute;inset:0;width:100%;height:calc(100% + 160px);z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,36vw,380px);grid-template-rows:auto 1fr;column-gap:32px}
-.site{font-size:18px;color:var(--soft);max-width:12em;line-height:1.3}
-.now{align-self:end;padding-bottom:16px}
-#moon{grid-column:2;grid-row:1/3;width:100%;aspect-ratio:1;display:block;filter:drop-shadow(0 0 44px #ffffff1f)}
-h1{font-size:clamp(38px,6.2vw,68px);letter-spacing:-.02em;margin-bottom:10px}
-/* Solid backing keeps stars from reading as punctuation beside small text */
-#meta{color:var(--soft);font-size:18px;width:fit-content;background:var(--bg);box-shadow:0 0 8px 6px var(--bg)}
-.phases{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border:1px solid #3a3a40;border-radius:999px;background:#0b0b0dcc}
-.phases button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:6px 10px;border:0;border-radius:999px;background:none;color:var(--soft);line-height:1.15;text-align:left}
-.phases svg{width:26px;height:26px;flex:none}
-.phases b{display:block;font-weight:500;color:var(--ink)}.phases button:hover{color:var(--ink)}
-.phases button[aria-pressed=true]{background:#f4f4f5;color:#4a4a50}.phases button[aria-pressed=true] b{color:#050506}
-/* The week as one orbit: solid bodies are training days, open rings are rest */
-.days{display:grid;grid-template-columns:repeat(7,1fr);margin-top:22px;position:relative;background:linear-gradient(transparent 20%,var(--bg) 55%)}
-.days::before{content:"";position:absolute;left:7.14%;right:7.14%;top:22px;height:1px;background:#4a4a50}
-.days button{position:relative;border:0;background:none;padding:0 0 6px;min-height:84px;color:var(--soft);line-height:1.2;font-weight:500}
-.days i{display:grid;place-items:center;height:44px;margin-bottom:4px}
-.days i::before{content:"";width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 68% 32%,#fff,#a2a2a8 55%,#55555b);transition:width .25s,height .25s}
-.days .rest i::before{width:11px;height:11px;background:var(--bg);box-shadow:0 0 0 1.5px #77777d}
-.days button:hover{color:var(--ink)}.days button:hover i::before{width:22px;height:22px}
-.days button[aria-pressed=true]{color:var(--ink)}
-.days button[aria-pressed=true] i::before{width:32px;height:32px;box-shadow:0 0 0 5px var(--bg),0 0 0 6px #fff,0 0 30px #ffffff59}
-.days small{display:block;font-weight:400;font-size:14px}
-main{padding:24px 0 0;position:relative}
-.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px;margin-bottom:20px}
-.controls label{font-size:15px;color:var(--soft)}
-.controls select{display:block;width:100%;height:48px;margin-top:5px;padding:0 38px 0 14px;border:1px solid #6a6a70;border-radius:10px;color:var(--ink);font-size:17px;appearance:none;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
-.controls select:hover{border-color:#fff}
+#lights{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;pointer-events:none}
+.wrap{max-width:1180px;margin:auto;padding:0 max(18px,4vw)}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:20px;-webkit-backdrop-filter:blur(16px) saturate(0);backdrop-filter:blur(16px) saturate(0);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+nav{position:fixed;z-index:30;top:16px;left:0;right:0}
+nav::before{content:"";position:absolute;inset:-16px 0 auto;height:112px;background:linear-gradient(var(--void) 62%,transparent);pointer-events:none}
+nav .wrap{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.mark{font:600 21px var(--disp);letter-spacing:-.02em;text-decoration:none}.toGuide{justify-self:end;text-decoration:none;padding:10px 0;color:var(--soft)}.toGuide:hover{color:var(--ink)}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:999px}
+.phases button{min-height:46px;padding:4px 22px;border:0;border-radius:999px;background:none;color:var(--soft);font-size:13px;line-height:1.2;transition:background .3s}
+.phases b{display:block;font-weight:600;font-size:15px;color:var(--ink)}.phases button:hover{background:#ffffff14}
+.phases button[aria-pressed=true]{background:var(--ink);color:#4b4b52}.phases button[aria-pressed=true] b{color:var(--void)}
+header{min-height:min(100svh,860px);display:flex;flex-direction:column;padding:112px 0 32px}
+header>.wrap{width:100%}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,360px);gap:40px clamp(24px,5vw,72px);grid-template-rows:1fr auto;align-items:center}
+.sub{font:500 14px var(--mono);color:var(--soft);margin-bottom:18px}
+h1{font-size:clamp(40px,5.4vw,72px);letter-spacing:-.035em}
+#meta{color:var(--soft);font-size:19px;margin-top:18px}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--edge)}
+.go a:first-child{background:var(--ink);color:var(--void)}.go a:first-child:hover{background:#fff;box-shadow:0 0 36px #ffffff40}.go a+a:hover{border-color:#fff}
+.panel{padding:22px;grid-column:2;grid-row:1}
+.read{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin:0 0 18px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.read div{display:flex;flex-direction:column-reverse}.read dt{font-size:14px;color:var(--soft)}.read dd{margin:0;font:500 27px/1.2 var(--mono);letter-spacing:-.05em}
+.controls{display:grid;gap:14px}.controls label{font-size:14px;color:var(--soft)}
+.controls select{display:block;width:100%;height:46px;margin-top:5px;padding:0 38px 0 14px;border:1px solid #74747b;border-radius:10px;color:var(--ink);font-size:16px;text-overflow:ellipsis;appearance:none;background:#0c0c10cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.controls select:hover{border-color:#fff}.controls option{background:#131317}
+.days{display:grid;grid-template-columns:repeat(7,1fr);padding:6px;grid-column:1/3;grid-row:2}
+.days button{border:0;border-radius:14px;background:none;min-height:68px;padding:8px 2px;line-height:1.25;font-weight:600;transition:background .3s}
+.days small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.days .rest{color:var(--soft)}.days button:hover{background:#ffffff14}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--void)}.days button[aria-pressed=true] small{color:#4b4b52}
+#workout{padding-top:6vh}
+.intro{min-height:78vh;display:flex;align-items:center}.intro>div{width:min(100%,500px)}
+.lead{font-size:20px;line-height:1.5;color:#d6d6db;margin:18px 0 22px}
+.list{padding:8px clamp(18px,4vw,44px) 18px}.list .ex:first-child{border-top:0}.list>.step:first-child{margin-top:20px}
 .chk{display:inline-flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
-.chk input{appearance:none;width:22px;height:22px;margin:0;border:1.5px solid #8a8a90;border-radius:50%;display:grid;place-items:center}
-.chk input:checked{background:#fff;border-color:#fff}.chk input:checked::before{content:"";width:6px;height:11px;border:solid #050506;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
-h2{font-size:34px;letter-spacing:-.01em}
-.note{background:var(--field);border:1px solid var(--line);padding:16px 20px;border-radius:14px;margin:14px 0}.note ul{margin:6px 0 0;padding-left:20px}
-.step{margin:14px 0;color:var(--soft);max-width:75ch}.step b{font-weight:500;color:var(--ink)}
-.ex{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 32px;border-top:1px solid var(--line);padding:20px 0}
-.ex h3{font-size:22px}.ex p{color:var(--soft)}
-.dose{grid-column:2;grid-row:1/3}.ex .sets{font-size:32px;font-weight:500;line-height:1;letter-spacing:-.01em;color:var(--ink);margin-bottom:6px}
-#guide{margin-top:64px}
-details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-size:20px;min-height:60px;padding:12px 0;line-height:1.25;display:flex;align-items:center;gap:16px;list-style:none}
+.chk input{appearance:none;width:22px;height:22px;margin:0;border:1.5px solid #96969d;border-radius:6px;display:grid;place-items:center}
+.chk input:checked{background:#fff;border-color:#fff}.chk input:checked::before{content:"";width:6px;height:11px;border:solid var(--void);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.03em}
+.note{background:#ffffff0d;padding:16px 20px;border-radius:12px;margin:0 0 16px}h2+.note{margin-top:18px}.note ul{margin:6px 0 0;padding-left:20px}
+.step{margin:12px 0 18px;color:#c6c6cc;max-width:75ch}.step b{font-weight:600;color:var(--ink)}
+.ex{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:6px 36px;border-top:1px solid var(--hair);padding:22px 0}
+.ex h3{font-size:22px;letter-spacing:-.01em}.ex p{color:var(--soft)}
+.dose{grid-column:2;grid-row:1/3}.ex .sets{font:500 25px/1.15 var(--mono);letter-spacing:-.05em;word-spacing:-.25em;color:var(--ink)}
+/* One bar per set */
+.ticks{display:flex;gap:4px;margin:11px 0 9px}.ticks i{height:4px;width:34px;border-radius:2px;background:var(--ink);transform-origin:left;animation:grow .7s var(--out) backwards;animation-delay:calc(var(--n)*90ms)}.ticks .maybe{background:#6b6b72}
+@keyframes grow{from{transform:scaleX(0)}}
+#guide{margin-top:30vh;max-width:720px}#guide h2{margin-bottom:22px}#guide .glass{padding:6px 26px}
+details+details{border-top:1px solid var(--hair)}
+summary{cursor:pointer;font:500 18px/1.3 var(--disp);min-height:62px;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::before{content:"";width:13px;height:13px;flex:none;border-radius:50%;border:1.5px solid #a6a6ac}
-summary:hover::before{border-color:#fff}details[open]>summary::before{background:#fff;border-color:#fff}
-.in{padding:0 0 28px;max-width:80ch;color:#cfcfd3}.in b,.in h3{color:var(--ink);font-weight:500}.in>*+*{margin-top:12px}.in h3{font-size:22px;margin-top:24px}.in ul,.in ol{padding-left:22px;margin-bottom:0}.in li+li{margin-top:6px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--ink)}td:first-child{color:var(--ink)}
-/* Closing horizon: the lit edge of a planet */
-footer{position:relative;margin-top:72px;height:230px;overflow:hidden;text-align:center;padding-top:130px;isolation:isolate}
-footer::before{content:"";position:absolute;z-index:-1;left:50%;top:76px;width:max(1700px,150vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#050506;box-shadow:inset 0 2px 1px #ffffffd9,inset 0 14px 40px #ffffff30,0 -6px 50px #ffffff24}
-@media(max-width:660px){
-header{padding-top:20px}
-.hero{grid-template-columns:minmax(0,1fr) 176px;grid-template-rows:auto auto;column-gap:12px}
-#moon{grid-row:1;margin-right:-14px}.now{grid-column:1/3;padding:10px 0 0}
-.phases{margin-top:22px}.phases button{gap:8px;font-size:14px;padding:6px 4px}.phases b{font-size:15px}.phases svg{width:20px;height:20px}
-.controls,.ex{grid-template-columns:minmax(0,1fr)}.ex{grid-template-rows:none;gap:8px}.dose{grid-column:1;grid-row:auto}
-.controls{gap:12px}.days small{font-size:13px}
+summary::after{content:"";width:9px;height:9px;margin-right:4px;flex:none;border:solid var(--soft);border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .3s var(--out)}
+summary:hover::after{border-color:#fff}details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.in{padding:0 0 28px;color:#cfcfd5}.in b,.in h3{color:var(--ink);font-weight:600}.in>*+*{margin-top:12px}.in h3{font-size:20px;margin-top:24px}.in ul,.in ol{padding-left:22px;margin-bottom:0}.in li+li{margin-top:6px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-bottom:1px solid var(--hair)}th{font-weight:600;color:var(--ink)}td:first-child{color:var(--ink)}
+footer{margin-top:22vh;padding-bottom:36px}footer .wrap>div{border-top:1px solid var(--edge);padding-top:22px}
+@media(prefers-reduced-motion:no-preference){.sub,h1,#meta,.go{animation:up 1s var(--out) backwards}h1{animation-delay:90ms}#meta{animation-delay:180ms}.go{animation-delay:270ms}.panel{animation:clear 1s .35s var(--out) backwards}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}@keyframes clear{from{opacity:0;filter:blur(12px)}}
+@media(max-width:820px){
+nav{top:10px}nav .wrap{grid-template-columns:1fr;padding:0 12px}.mark,.toGuide{display:none}.phases button{padding:4px 6px}
+.glass{background:rgba(13,13,17,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header{padding-top:0;min-height:0}
+.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px;padding-top:max(300px,44svh)}
+.now{text-align:center}h1{font-size:clamp(36px,10.5vw,60px)}.sub{margin-bottom:12px}#meta{margin-top:12px;font-size:17px}.go{justify-content:center;margin-top:22px}
+.days,.panel{grid-column:1;grid-row:auto}.days{margin-top:10px}.days button{min-height:60px;font-size:15px}.days small{font-size:12.5px}
+.ex{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:10px}.dose{grid-column:1;grid-row:auto}
+#guide .glass{padding:4px 18px}#guide{margin-top:52vh}#workout{padding-top:0}.intro{min-height:0;padding:50svh 0 28px}.intro>div{width:auto}.lead{font-size:18px;margin:12px 0 16px}
 thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-tr,td{display:block}tr{border-bottom:1px solid var(--line);padding:12px 0}td{border:0;padding:2px 0}
+tr,td{display:block}tr{border-bottom:1px solid var(--hair);padding:12px 0}td{border:0;padding:2px 0}
 td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}}
-@media(max-width:360px){.phases svg{display:none}.phases button{text-align:center}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:360px){.days small{font-size:11.5px}.read dd{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style></head><body>
-<header><canvas id="stars" aria-hidden="true"></canvas><div class="wrap">
-<div class="hero"><p class="site">Strength, conditioning and basketball</p>
-<canvas id="moon" width="560" height="560" aria-hidden="true"></canvas>
-<div class="now"><h1 id="title"></h1><p id="meta"></p></div></div>
-<div class="phases" id="phases" role="group" aria-label="Phase"></div>
-<div class="days" id="days" role="group" aria-label="Day"></div>
-</div></header>
-<main><div class="wrap">
+<canvas id="lights" aria-hidden="true"></canvas>
+<nav><div class="wrap"><a class="mark" href="#top">Workouts</a>
+<div class="phases glass" id="phases" role="group" aria-label="Phase"></div>
+<a class="toGuide" href="#guide">Program guide</a></div></nav>
+<header id="top"><div class="wrap hero">
+<div class="now"><p class="sub">Strength, conditioning and basketball</p><h1 id="title"></h1><p id="meta"></p>
+<div class="go"><a href="#workout" id="start">See the workout</a><a href="#guide">Program guide</a></div></div>
+<div class="days glass" id="days" role="group" aria-label="Day"></div>
+<div class="panel glass" id="panel"><dl class="read" id="read"></dl>
 <div class="controls" id="controls">
 <label id="weekL">Week of this phase<select id="week"><option value="early">Weeks 1–2</option><option value="full">Week 3 onward</option><option value="easy">Easier week (every sixth)</option></select></label>
 <label>Knee today<select id="knee"><option value="ok">Quiet</option><option value="sore">Sore</option></select></label>
 <label>How you feel<select id="feel"><option value="0">Normal soreness and energy</option><option value="1">One warning sign</option><option value="2">Two or more warning signs</option><option value="3">Ill with fever, or an emergency sign</option></select></label>
 </div>
-<div id="out" aria-live="polite"></div>
+</div>
+</div></header>
+<main><div class="wrap">
+<div id="workout"><div id="out" aria-live="polite"></div></div>
 
-<section id="guide"><h2 style="margin-bottom:18px">Program guide</h2>
+<section id="guide"><h2>Program guide</h2><div class="glass">
 <details><summary>Safety and knee rules</summary><div class="in">
 <p><b>Stop all exercise and get emergency help</b> for chest pain, fainting or severe breathlessness.</p>
 <p><b>Stop leg training and basketball and get seen promptly</b> for swelling, locking, buckling, a limp, trouble bearing weight, or hip, groin or thigh pain.</p>
@@ -172,50 +187,81 @@ td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}}
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308">Paruthi and colleagues, 2016, Journal of Clinical Sleep Medicine 12(6):785–786</a>. Sleep recommendation.</li></ul>
 <p>Most of these were checked as abstracts or summaries, not full papers. Several of the meta-analyses mainly studied adults, healthy youth or trained athletes, so they support the general approach and can’t predict your exact results.</p>
 <p><b>Limited evidence or coaching judgment:</b> exact phase lengths, readiness checks, weekly jump limits, the timing of easier weeks, and how to split time between qualities.</p></div></details>
-</section>
+</div></section>
 </div>
-<footer><a href="calendar.html">Earlier workout calendar, 2027–2029</a></footer></main>
+<footer><div class="wrap"><div><a href="calendar.html">Earlier workout calendar, 2027–2029</a></div></div></footer></main>
 <script>
-// Sky: drawn once at load, no image files. The moon's lit side follows the program phase
+// One cloud of light behind the page. Scrolling moves it through three shapes: orb, spiral galaxy, basketball.
+// The graphics chip does the blending, so the page only sends a few numbers per frame.
 {
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const sc=document.getElementById('stars');let size='';
-const stars=()=>{const w=sc.clientWidth,h=sc.clientHeight,k=Math.min(devicePixelRatio||1,2);if(size===w+'x'+h)return;size=w+'x'+h;
- sc.width=w*k;sc.height=h*k;const g=sc.getContext('2d');g.scale(k,k);seed=11;
- // A faint diagonal band, denser with stars, like the Milky Way
- for(let i=0,n=w*h/900;i<n;i++){const band=rnd()<.55,x=rnd()*w,y=band?h*(.95-.9*x/w)+(rnd()+rnd()+rnd()-1.5)*h*.42:rnd()*h,b=rnd()**5;
-  g.globalAlpha=.16+b*.8;g.fillStyle='#fff';g.beginPath();g.arc(x,y,.4+b*1.1,0,7);g.fill()}};
-new ResizeObserver(stars).observe(sc); // title length changes the header height too
+const cv=document.getElementById('lights'),gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true});
+if(gl){
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<=820,N=small?9000:15000,S=small?500:1100,T=N+S;
+let seed=42;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,ga=()=>(rnd()+rnd()+rnd()-1.5)*.9;
+const orb=new Float32Array(T*3),gal=new Float32Array(T*3),ball=new Float32Array(T*3),ex=new Float32Array(T*2); // ex: random seed, brightness on the ball
+const R=1.62;
+for(let i=0;i<T;i++){const k=i*3,j=i*7919%N;ex[2*i]=rnd();
+ if(i>=N){ // distant stars, the same in every shape
+  const x=(rnd()-.5)*26,y=(rnd()-.5)*15;for(const a of[orb,gal,ball]){a[k]=x;a[k+1]=y;a[k+2]=-6}ex[2*i+1]=-1;continue}
+ const y=1-2*(j+.5)/N,q=Math.sqrt(1-y*y),th=2.39996323*j,r=1.55+(rnd()-.5)*.16;
+ orb[k]=Math.cos(th)*q*r;orb[k+1]=y*r;orb[k+2]=Math.sin(th)*q*r;
+ const t=Math.pow(rnd(),.75),gr=.12+t*2.95,a=t*4.4+(i%3)*2.0944+ga()*.17;
+ gal[k]=Math.cos(a)*gr+ga()*.16;gal[k+1]=ga()*.24*(1.15-t);gal[k+2]=Math.sin(a)*gr+ga()*.16;
+ // Basketball: just over half the lights trace the seams, the rest are the skin
+ let p;const u=rnd()*6.2832,seam=rnd()<.56;
+ if(!seam){const z=rnd()*2-1,w=Math.sqrt(1-z*z);p=[w*Math.cos(u),w*Math.sin(u),z]}
+ else{const c=rnd()*4|0,s=c===2?1:-1;
+  p=c===0?[Math.cos(u),0,Math.sin(u)]:c===1?[0,Math.sin(u),Math.cos(u)]:[s*(.62-.17*Math.cos(2*u)),Math.sin(u)*.8,Math.cos(u)*.8];
+  p=p.map(v=>v+ga()*.02);const l=Math.hypot(...p);p=p.map(v=>v/l)}
+ ball[k]=p[0]*R;ball[k+1]=p[1]*R;ball[k+2]=p[2]*R;ex[2*i+1]=seam?1:.42}
+const VS=`attribute vec3 aOrb,aGal,aBall;attribute vec2 aEx;uniform vec3 uW,uAt;uniform vec2 uAsp,uPtr;uniform float uT,uPix,uBurst,uHalo;varying float vA;
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+void main(){
+ float s=aEx.x;vec3 p;float star=step(aEx.y,-.5);
+ vec3 o=aOrb*(1.+.04*sin(uT*2.2));o+=vec3(sin(uT*1.7+s*60.),cos(uT*1.4+s*50.),sin(uT*1.9+s*40.))*.035;o.xz=rot(uT*.12)*o.xz;
+ vec3 g=aGal;g.xz=rot(uT*(.14))*g.xz;g.yz=rot(-.95)*g.yz;g.xy=rot(.3)*g.xy;
+ vec3 b=aBall;b.yz=rot(-.22+.12*sin(uT*.31))*b.yz;b.xz=rot(.4*sin(uT*.4))*b.xz;b.xy=rot(.42)*b.xy; // rocks, so the seams always read as a basketball
 
-const N=560,R=N/2-4,mc=document.getElementById('moon'),mg=mc.getContext('2d'),H=new Float32Array(N*N),A=new Float32Array(N*N);
-const hash=(x,y,z)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(z,2147483647-58);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967295};
-const sm=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
-const noise=(x,y,z)=>{const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),u=sm(x-X),v=sm(y-Y),w=sm(z-Z);
- const f=k=>mix(mix(hash(X,Y,k),hash(X+1,Y,k),u),mix(hash(X,Y+1,k),hash(X+1,Y+1,k),u),v);return mix(f(Z),f(Z+1),w)};
-const fbm=(x,y,z,o)=>{let s=0,a=.5;for(;o--;a/=2,x*=2.03,y*=2.03,z*=2.03)s+=a*noise(x,y,z);return s};
-const at=(i,j)=>{const x=(i-N/2+.5)/R,y=(j-N/2+.5)/R,q=1-x*x-y*y;return q>0?[x,y,Math.sqrt(q)]:null};
-for(let j=0;j<N;j++)for(let i=0;i<N;i++){const p=at(i,j);if(!p)continue;const[x,y,z]=p,k=j*N+i;
- const sea=Math.min(1,Math.max(0,(fbm(x*1.7+9,y*1.7+4,z*1.7+2,4)-.44)*7)); // dark plains
- H[k]=fbm(x*7+20,y*7+20,z*7+20,4)*.035*(1-.6*sea);A[k]=.96-.42*sea+(fbm(x*5+3,y*5+8,z*5+5,3)-.45)*.3}
-for(let c=0;c<230;c++){const a=rnd()*6.283,d=Math.sqrt(rnd())*.97,cx=Math.cos(a)*d,cy=Math.sin(a)*d,cz=Math.sqrt(1-d*d),r=.013+.12*rnd()**5,e=r*1.9;
- for(let j=Math.max(0,((cy-e)*R+N/2)|0);j<Math.min(N,(cy+e)*R+N/2);j++)for(let i=Math.max(0,((cx-e)*R+N/2)|0);i<Math.min(N,(cx+e)*R+N/2);i++){
-  const p=at(i,j);if(!p)continue;const t=Math.hypot(p[0]-cx,p[1]-cy,p[2]-cz)/r;if(t>1.9)continue;
-  H[j*N+i]+=r*(t<1?.24*(t*t-1)+.07:.07*(1-(t-1)/.9)**2);if(t<1)A[j*N+i]*=.93}}
-// Surface normals from sphere plus height, kept for relighting
-const V=new Float32Array(N*N*3),E=new Float32Array(N*N);
-for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const p=at(i,j);if(!p)continue;const k=j*N+i,f=R*.5*Math.min(1,p[2]*3);
- const gx=(H[k+1]-H[k-1])*f,gy=(H[k+N]-H[k-N])*f,x=p[0]-gx,y=p[1]-gy,z=p[2],l=Math.hypot(x,y,z);
- V[3*k]=x/l;V[3*k+1]=y/l;V[3*k+2]=z/l;E[k]=Math.min(1,(1-Math.hypot(p[0],p[1]))*R)}
-const img=mg.createImageData(N,N),D=img.data;
-const light=a=>{const lx=Math.sin(a)*.95,ly=-Math.sin(a)*.31,lz=Math.cos(a);
- for(let k=0;k<N*N;k++){if(!E[k])continue;const n=V[3*k]*lx+V[3*k+1]*ly+V[3*k+2]*lz,q=n>0?Math.pow(n,.62)*A[k]:0,c=255*Math.min(1,.035*A[k]+q*1.06);
-  D[4*k]=D[4*k+1]=D[4*k+2]=c;D[4*k+3]=255*E[k]}
- mg.putImageData(img,0,0)};
-const ANGLE={1:2.02,2:1.5,3:.42};let cur=null,raf;
-window.moonPhase=p=>{const to=ANGLE[p];cancelAnimationFrame(raf);if(cur===null||still){light(cur=to);return}if(cur===to)return;
- const from=cur,t0=performance.now(),go=t=>{const u=Math.min(1,Math.max(0,(t-t0)/900));light(cur=mix(from,to,sm(u)));if(u<1)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)};
-}
+ p=o*uW.x+g*uW.y+b*uW.z;
+ float mid=1.-max(uW.x,max(uW.y,uW.z));
+ p*=1.+(mid*1.5+uBurst*.75)*s; // scatter between shapes and when the day changes
+ p.xz=rot(uPtr.x*.16)*p.xz;p.yz=rot(uPtr.y*.1)*p.yz;
+ float front=smoothstep(-1.7,1.5,p.z),solid=mix(1.,smoothstep(-.05,.25,p.z),uW.z); // the ball hides its far side
+ p=mix(p*uAt.z+vec3(uAt.xy,0.),aOrb,star);
+ float z=8.2-p.z;gl_Position=vec4(p.xy*2.747*uAsp,0.,z);
+ float tw=.6+.4*sin(uT*2.2+s*40.);
+ vA=mix((.2+.95*front)*mix(.85,aEx.y*1.1,uW.z)*solid*tw,.12+.6*s*s*tw,star);
+ gl_PointSize=mix((1.8+s*2.8)*uPix*7./z*uAt.z,(1.2+s*s*1.8)*uPix,star);
+ if(uHalo>.5){gl_PointSize*=11.;vA*=.055;} // soft glow around the cloud
+}`,FS=`precision mediump float;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,d)*vA;gl_FragColor=vec4(vec3(a),a);}`;
+const pr=gl.createProgram();for(const[t,c]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(t);gl.shaderSource(h,c);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(pr,h)}
+gl.linkProgram(pr);gl.useProgram(pr);
+for(const[n,d,c]of[['aOrb',orb,3],['aGal',gal,3],['aBall',ball,3],['aEx',ex,2]]){gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,0,0)}
+const U=Object.fromEntries(['uW','uAt','uAsp','uPtr','uT','uPix','uBurst','uHalo'].map(n=>[n,gl.getUniformLocation(pr,n)]));
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR);
+let W,Hh,k,goal=[0,0],act=null,kick=0,last=0,time=2,ptr=[0,0],aim=[0,0];
+const size=()=>{k=Math.min(devicePixelRatio||1,small?2:1.75);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*k;cv.height=Hh*k;gl.viewport(0,0,cv.width,cv.height)};
+const sm=(v,a,b)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t;
+const wk=document.getElementById('workout'),gd=document.getElementById('guide');
+// Each shape takes over as its section rises from the bottom of the screen
+const measure=()=>{const f=(e,a)=>1-sm(e.getBoundingClientRect().top/innerHeight,a,a+.55);goal=[f(wk,.4),f(gd,.6)];act??=[...goal]};
+function draw(now){
+ const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!still)time+=dt;
+ const e=still?1:1-Math.exp(-dt*5);act=act.map((v,i)=>mix(v,goal[i],e));kick*=Math.exp(-dt*3.2);ptr=ptr.map((v,i)=>mix(v,aim[i],still?0:e*.5));
+ const[g,b]=act,w=[(1-g)*(1-b),g*(1-b),b],wide=W>820,asp=W/Hh,half=2.985; // world half-height in view
+ const spots=wide?[[half*asp*.44,.25,1.05],[half*asp*.5,0,.95],[half*asp*.54,0,1.06]]:[[0,half*.47,.57],[0,half*.42,.52],[0,half*.36,.68]];
+ const at=[0,1,2].map(i=>spots[0][i]*w[0]+spots[1][i]*w[1]+spots[2][i]*w[2]);
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.uniform3fv(U.uW,w);gl.uniform3fv(U.uAt,at);gl.uniform2f(U.uAsp,1/asp,1);gl.uniform2fv(U.uPtr,ptr);gl.uniform1f(U.uT,time);gl.uniform1f(U.uPix,k);gl.uniform1f(U.uBurst,kick);
+ gl.uniform1f(U.uHalo,1);gl.drawArrays(gl.POINTS,0,N/6|0);gl.uniform1f(U.uHalo,0);gl.drawArrays(gl.POINTS,0,T);
+ if(!still)requestAnimationFrame(draw)}
+size();measure();
+const again=()=>{measure();if(still)requestAnimationFrame(draw)};
+addEventListener('scroll',again,{passive:true});
+new ResizeObserver(()=>{size();again()}).observe(cv);new ResizeObserver(again).observe(document.body);
+if(!still){addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim=[e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2]});window.burst=()=>{kick=1}}
+requestAnimationFrame(draw);
+}}
 </script>
 <script>
 {
@@ -286,8 +332,6 @@ document.querySelectorAll('[data-t]').forEach(e=>{const[h,...rows]=T[e.dataset.t
 const list=p=>CHECKS[p].map(x=>`<li>${x}</li>`).join('');
 document.querySelectorAll('[data-c]').forEach(e=>e.innerHTML=list(e.dataset.c));
 
-// Crescent, half and full moon for the three phases
-const ICON=Object.fromEntries([[1,'M12 2a10 10 0 0 1 0 20A6 10 0 0 0 12 2'],[2,'M12 2a10 10 0 0 1 0 20z'],[3,'M12 2a10 10 0 0 1 0 20a10 10 0 0 1 0-20z']].map(([p,d])=>[p,`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-opacity=".6"/><path fill="currentColor" d="${d}"/></svg>`]));
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ORDER=[1,2,3,4,5,6,0];
 // Phase and week are remembered on this device; knee, feel and short reset each visit
 const store={get(){try{return JSON.parse(localStorage.getItem('program'))||{}}catch{return{}}},set(v){try{localStorage.setItem('program',JSON.stringify(v))}catch{}}};
@@ -306,56 +350,66 @@ function exercises(d){
  }
  return st.week==='easy'?ex.filter(e=>!e.iv):ex;
 }
-function setCount(e){
- if(!e.s)return'';
- let n=e.s,range=e.sr;
- if(st.week==='early'&&!e.fix&&(st.phase===1||st.phase===2&&e.leg)){n=Math.min(n,2);range=0}
- if(st.week==='easy'){n=Math.max(1,Math.round(n/2));range=0}
- if(st.feel===1){n=Math.max(1,n-1);range=0}
- return(range||n)+(e.circuit?(n===1?' round, ':' rounds, '):' × ');
+// Sets as [fewest, most] after the week and feel adjustments
+function sets(e){
+ let n=e.s,lo=e.sr?+e.sr.split('–')[0]:n;
+ if(!n)return[0,0];
+ if(st.week==='early'&&!e.fix&&(st.phase===1||st.phase===2&&e.leg))lo=n=Math.min(n,2);
+ if(st.week==='easy')lo=n=Math.max(1,Math.round(n/2));
+ if(st.feel===1)lo=n=Math.max(1,n-1);
+ return[lo,n];
 }
+const range=([a,b])=>a===b?`${b}`:`${a}–${b}`;
+const setCount=e=>e.s?range(sets(e))+(e.circuit?(sets(e)[1]===1?' round, ':' rounds, '):' × '):'';
+const ticks=e=>{const[a,b]=sets(e);return b?`<div class="ticks" aria-hidden="true">${Array.from({length:b},(_,i)=>`<i style="--n:${i}"${i<a?'':' class="maybe"'}></i>`).join('')}</div>`:''};
 function row(e,d){
  const eff=e.rir||(st.phase===1&&d.lift?(st.week==='early'?'RIR 4':'RIR 3'):'');
  const more=[eff,e.rest&&(/between/.test(e.rest)?e.rest:'rest '+e.rest)].filter(Boolean).join(', ');
  const how=(e.t?`<p>${e.t}.</p>`:'')+(e.p?`<p>Purpose: ${e.p.toLowerCase()}.</p>`:'')+(e.w?`<p>Swap: ${e.w.toLowerCase()}.</p>`:'');
- return`<div class="ex"><h3>${e.n}</h3><div class="dose"><p class="sets">${setCount(e)}${e.r}</p>${more?`<p>${more[0].toUpperCase()+more.slice(1)}</p>`:''}</div>${how&&`<div>${how}</div>`}</div>`;
+ return`<div class="ex"><h3>${e.n}</h3><div class="dose"><p class="sets">${setCount(e)}${e.r}</p>${ticks(e)}${more?`<p>${more[0].toUpperCase()+more.slice(1)}</p>`:''}</div>${how&&`<div>${how}</div>`}</div>`;
 }
 function body(d){
  const note=s=>`<div class="note">${s}</div>`;
- if(st.feel===3)return'<h2>No training today</h2>'+note('Stop and rest. Get emergency help for chest pain, fainting or severe breathlessness.');
- if(!d)return'<h2>Rest and recover</h2>'+note(st.day===2?'An easy 10–20 minute walk is optional.':'Nothing to do today. Sleep, eat regular meals and let the training settle.');
- if(st.feel===2)return'<h2>Easy walk and mobility only</h2>'+note('Two or more warning signs mean today’s session waits. Carry on with the next one and don’t double up.');
+ if(st.feel===3)return'<div class="intro"><div><h2>No training today</h2>'+note('Stop and rest. Get emergency help for chest pain, fainting or severe breathlessness.')+'</div></div>';
+ if(!d)return'<div class="intro"><div><h2>Rest and recover</h2>'+note(st.day===2?'An easy 10–20 minute walk is optional.':'Nothing to do today. Sleep, eat regular meals and let the training settle.')+'</div></div>';
+ if(st.feel===2)return'<div class="intro"><div><h2>Easy walk and mobility only</h2>'+note('Two or more warning signs mean today’s session waits. Carry on with the next one and don’t double up.')+'</div></div>';
  const ex=exercises(d);let o='';
  if(st.phase>1)o+=note(`<b>Before you start Phase ${st.phase}, all of these should be true:</b><ul>${list(st.phase)}</ul>`);
  if(st.knee==='sore')o+=note((st.phase===1?(d.lift?'The leg work is swapped for a hinge or glute bridge. ':''):'Knee-loading exercises are left out. ')+'If anything still hurts, stop it for the day. If soreness has come back a second time, stop leg and court work and contact a clinician.');
  if(st.week==='easy')o+=note('Easier week: same weights, about half the sets, no intervals.');
  if(d.lift)o+=`<label class="chk"><input type="checkbox" id="short" ${st.short?'checked':''}>Short on time (first three exercises)</label>`;
- if(d.warm)o+=`<p class="step"><b>Warm-up:</b> ${d.warm}</p>`;
+ o=(d.warm?`<h2>Warm-up</h2><p class="lead">${d.warm}</p>`:'<h2>Today’s session</h2>')+o;
  if(st.phase===1&&d.lift)o+='<p class="step">Start every barbell lift with the empty bar.</p>';
+ o=`<div class="intro"><div>${o}</div></div><div class="glass list">`;
  o+=ex.length?ex.map(e=>row(e,d)).join(''):note('Nothing is left for today. Take an easy walk if it feels fine.');
  if(st.phase>1&&d.lift&&st.knee==='ok')o+='<p class="step"><b>Leg technique:</b> whole foot down, knees following the toes, controlled lowering, pain-free depth only.</p>';
  if(d.cool)o+=`<p class="step"><b>Cooldown:</b> ${d.cool}</p>`;
+ o+='</div>';
  return o;
 }
 function render(){
  const P=PLAN[st.phase],d=P.days[st.day],now=new Date().getDay();
- $('phases').innerHTML=[1,2,3].map(p=>`<button data-v="${p}" aria-pressed="${p===st.phase}">${ICON[p]}<span>Phase ${p}<b>${PLAN[p].name}</b></span></button>`).join('');
- $('days').innerHTML=ORDER.map(i=>`<button data-v="${i}" class="${P.days[i]?'':'rest'}" aria-pressed="${i===st.day}" aria-label="${DAYS[i]}${i===now?', today':''}, ${P.days[i]?.t??'recovery'}"><i></i>${DAYS[i].slice(0,3)}<small>${P.days[i]?.l??'Rest'}</small></button>`).join('');
+ $('phases').innerHTML=[1,2,3].map(p=>`<button data-v="${p}" aria-pressed="${p===st.phase}">Phase ${p}<b>${PLAN[p].name}</b></button>`).join('');
+ $('days').innerHTML=ORDER.map(i=>`<button data-v="${i}" class="${P.days[i]?'':'rest'}" aria-pressed="${i===st.day}" aria-label="${DAYS[i]}${i===now?', today':''}, ${P.days[i]?.t??'recovery'}">${DAYS[i].slice(0,3)}<small>${P.days[i]?.l??'Rest'}</small></button>`).join('');
  $('title').textContent=d?d.t:'Recovery day';
- $('meta').textContent=[DAYS[st.day]+(st.day===now?' (today)':''),d?.m].filter(Boolean).join('. ')+'.';
+ const mins=d?.m.match(/^([\d–]+) min/)?.[1],about=(d?.m??'').replace(/^[\d–]+ min(, )?/,''),effort=/moderate|low/.test(about)?about+' effort':about;
+ $('meta').textContent=[DAYS[st.day]+(st.day===now?' (today)':''),effort&&effort[0].toUpperCase()+effort.slice(1)].filter(Boolean).join('. ')+'.';
+ const list=d&&st.feel<2?exercises(d):[],total=list.filter(e=>!e.circuit).map(sets).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]);
+ $('read').hidden=!list.length;
+ $('read').innerHTML=[['Exercises',list.length],['Sets',total[1]?range(total):''],['Minutes',st.short||st.feel||st.week==='easy'?'':mins]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
  // Phase 3 has no lighter first two weeks
  const early=$('week').options[0];early.hidden=early.disabled=st.phase===3;if(st.phase===3&&st.week==='early')st.week='full';
  $('week').options[1].textContent=st.phase===3?'Normal week':'Week 3 onward';
  $('week').value=st.week;$('knee').value=st.knee;$('feel').value=st.feel;
- $('controls').hidden=!d;
+ $('panel').hidden=!d;$('start').hidden=!d;
  $('out').innerHTML=body(d);
- window.moonPhase?.(st.phase);
+
  store.set({phase:st.phase,week:st.week});
 }
 for(const[id,key]of[['phases','phase'],['days','day']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;
  // A new phase begins again at its first two weeks
  if(key==='phase'&&+b.dataset.v!==st.phase)st.week='early';
- st[key]=+b.dataset.v;render();$(id).querySelector(`[data-v="${b.dataset.v}"]`).focus()};
+ st[key]=+b.dataset.v;render();window.burst?.();$(id).querySelector(`[data-v="${b.dataset.v}"]`).focus()};
 $('week').onchange=e=>{st.week=e.target.value;render()};
 $('knee').onchange=e=>{st.knee=e.target.value;render()};
 $('feel').onchange=e=>{st.feel=+e.target.value;render()};
