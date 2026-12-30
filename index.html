@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Strength, conditioning and basketball program</title>
-<meta name="description" content="A three-phase strength, conditioning and basketball training program. See each day's workout with sets, reps, rest, technique and swaps.">
+<title>Strength and conditioning program</title>
+<meta name="description" content="A beginner strength and conditioning program: three short full-body lifting days and one easy conditioning day, adjusted each day by a knee check.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
 // Dated links from the earlier site (/#2028-03-13) still open the 2027–2029 calendar
@@ -25,7 +25,7 @@ button,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ink
 [hidden]{display:none!important}
 #lights{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;pointer-events:none}
 .wrap{max-width:1180px;margin:auto;padding:0 max(18px,4vw)}
-.glass{background:var(--glass);border:1px solid var(--edge);border-radius:20px;-webkit-backdrop-filter:blur(16px) saturate(0);backdrop-filter:blur(16px) saturate(0);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:20px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 nav{position:fixed;z-index:30;top:16px;left:0;right:0}
 nav::before{content:"";position:absolute;inset:-16px 0 auto;height:112px;background:linear-gradient(var(--void) 62%,transparent);pointer-events:none}
 nav .wrap{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
@@ -52,10 +52,8 @@ h1{font-size:clamp(44px,6.2vw,86px);line-height:.98;letter-spacing:-.045em}
 @keyframes orbit{to{--a:360deg}}
 .read{display:grid;grid-template-columns:repeat(3,auto);gap:22px;margin:0}
 .read div{display:flex;flex-direction:column-reverse}.read dt{font-size:14px;color:var(--soft)}.read dd{margin:0;font:500 30px/1.15 var(--mono);letter-spacing:-.05em}
-.controls{display:grid;grid-template-columns:150px 118px minmax(0,1fr) auto;gap:14px;align-items:end}.panel:has(.read[hidden]) .controls{grid-column:1/3}.controls label,.week>span{font-size:14px;color:var(--soft)}
-.controls .chk{color:var(--ink);font-size:15px;min-height:46px;gap:9px}
-.stepper{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:46px;margin-top:5px;border:1px solid #74747b;border-radius:10px;background:#0c0c10cc;text-align:center;overflow:hidden}.stepper b{font:500 15px var(--mono);letter-spacing:-.04em}
-.stepper button{height:100%;border:0;background:none;font-size:20px}.stepper button:hover{background:#ffffff1f}.stepper button:disabled{opacity:.35;cursor:default;background:none}.stepper button:focus-visible{outline-offset:-3px}
+.controls{display:grid;grid-auto-flow:column;grid-template-columns:auto;grid-auto-columns:minmax(0,1fr);gap:14px;align-items:end}.panel:has(.read[hidden]) .controls{grid-column:1/3}.controls label{font-size:14px;color:var(--soft)}
+#adultL{min-width:112px}
 .controls select{display:block;width:100%;height:46px;margin-top:5px;padding:0 38px 0 14px;border:1px solid #74747b;border-radius:10px;color:var(--ink);font-size:16px;text-overflow:ellipsis;appearance:none;background:#0c0c10cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
 .controls select:hover{border-color:#fff}.controls option{background:#131317}
 .days{display:grid;grid-template-columns:repeat(7,1fr);padding:6px;}
@@ -77,6 +75,11 @@ h2{font-size:clamp(38px,5.4vw,72px);letter-spacing:-.04em}
 .ex h3{font-size:clamp(23px,2.5vw,29px);letter-spacing:-.02em}.ex p{color:var(--soft)}
 .dose{grid-column:2;grid-row:1/3}.ex .sets{font:500 clamp(30px,3.6vw,42px)/1.05 var(--mono);letter-spacing:-.07em;word-spacing:-.3em;color:var(--ink)}
 .ex .long{font-size:24px;line-height:1.2;letter-spacing:-.05em}
+.tag{display:inline-block;vertical-align:.18em;margin-left:4px;padding:2px 10px;border:1px solid #85858c;border-radius:99px;font:500 13px/1.4 "Instrument Sans",sans-serif;letter-spacing:0;color:#d6d6db;white-space:nowrap}
+.ex .was{color:var(--ink)}
+/* The knee signal is the only colour on the page */
+.phases i{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%}.green{background:#3fbf75}.yellow{background:#f0b429}.red{background:#ef4a4a}
+ol.lead{padding-left:24px}ol.lead li{padding-left:4px}ol.lead li+li{margin-top:6px}
 /* One bar per set */
 .ticks{display:flex;gap:4px;margin:11px 0 9px}.ticks i{height:5px;width:44px;box-shadow:0 0 14px #ffffff80;border-radius:2px;background:var(--ink);transform-origin:left;animation:grow .7s var(--out) backwards;animation-delay:calc(var(--n)*90ms)}.ticks .maybe{background:#6b6b72;box-shadow:none}
 @keyframes grow{from{transform:scaleX(0)}}
@@ -100,9 +103,9 @@ nav{top:10px}nav .wrap{grid-template-columns:1fr;padding:0 12px}.mark,.toGuide{d
 header{padding-top:0;min-height:0}
 .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px;padding-top:max(310px,46svh)}
 .now{text-align:center}h1{font-size:clamp(42px,12.5vw,76px)}.now{max-width:none}.sub{margin-bottom:12px}#meta{margin-top:12px;font-size:17px}.go{justify-content:center;margin-top:22px}
-.days{margin-top:10px}.panel{grid-template-columns:minmax(0,1fr);padding:20px}.read{justify-content:space-between}.controls,.panel:has(.read[hidden]) .controls{grid-column:1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.controls label:nth-of-type(2){grid-column:1/3;grid-row:2}.controls .chk{grid-column:1/3}.days button{min-height:60px;font-size:15px}.days small{font-size:12.5px}
+.days{margin-top:10px}.panel{grid-template-columns:minmax(0,1fr);padding:20px}.read{justify-content:space-between}.controls,.panel:has(.read[hidden]) .controls{grid-column:1;grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.days button{min-height:60px;font-size:15px}.days small{font-size:12.5px}
 .ex{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:10px}.dose{grid-column:1;grid-row:auto}
-#guide .glass{padding:4px 18px}#guide{margin-top:52vh}#workout{padding-top:0}.intro{min-height:0;padding:50svh 0 28px}.intro>div{width:auto}.lead{font-size:18px;margin:12px 0 16px}
+#guide .glass{padding:4px 18px}#guide{margin-top:52vh}#workout{padding-top:0}.intro{min-height:0;padding:50svh 0 28px}.intro>div{width:auto}.lead{font-size:17px;margin:12px 0 16px}
 thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 tr,td{display:block}tr{border-bottom:1px solid var(--hair);padding:12px 0}td{border:0;padding:2px 0}
 td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}}
@@ -111,19 +114,17 @@ td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}}
 </style></head><body>
 <canvas id="lights" aria-hidden="true"></canvas>
 <nav><div class="wrap"><a class="mark" href="#top">Workouts</a>
-<div class="phases glass" id="phases" role="group" aria-label="Phase"></div>
+<div class="phases glass" id="knee" role="group" aria-label="Knee today"></div>
 <a class="toGuide" href="#guide">Program guide</a></div></nav>
 <header id="top"><div class="wrap hero">
-<div class="now"><p class="sub">Strength, conditioning and basketball</p><h1 id="title"></h1><p id="meta"></p>
+<div class="now"><p class="sub">Strength and conditioning</p><h1 id="title"></h1><p id="meta"></p>
 <div class="go"><a href="#workout" id="start">See the workout</a><a href="#guide">Program guide</a></div></div>
 <div class="days glass" id="days" role="group" aria-label="Day"></div>
 <div class="panel glass" id="panel"><dl class="read" id="read"></dl>
 <div class="controls" id="controls">
-<div class="week" role="group" aria-label="Week of this phase"><span id="weekOf"></span>
-<div class="stepper"><button id="wkDown" aria-label="Previous week">−</button><b id="weekN" aria-live="polite"></b><button id="wkUp" aria-label="Next week">+</button></div></div>
-<label>Knee today<select id="knee"><option value="ok">Quiet</option><option value="sore">Sore</option></select></label>
-<label>How you feel<select id="feel"><option value="0">Normal soreness and energy</option><option value="1">One warning sign</option><option value="2">Two or more warning signs</option><option value="3">Ill with fever, or an emergency sign</option></select></label>
-<label class="chk"><input type="checkbox" id="easy">Easier week</label>
+<label id="adultL">Adult nearby<select id="adult"><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>Basketball lately<select id="ball"><option value="usual">Occasional, as usual</option><option value="daily">Just started daily practice, or a clear jump</option><option value="hard">A hard day of running or jumping</option><option value="game">Game or hard pickup today or yesterday</option><option value="many">Several hard days this week</option></select></label>
+<label>Today<select id="feel"><option value="">Feeling normal</option><option value="less">One bad day</option><option value="one">Very short night</option><option value="half">Lighter week</option><option value="back">First week back after a week off</option></select></label>
 </div>
 </div>
 </div></header>
@@ -131,78 +132,85 @@ td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}}
 <div id="workout"><div id="out" aria-live="polite"></div></div>
 
 <section id="guide"><h2>Program guide</h2><div class="glass">
-<details><summary>Safety and knee rules</summary><div class="in">
-<p><b>Stop all exercise and get emergency help</b> for chest pain, fainting or severe breathlessness.</p>
-<p><b>Stop leg training and basketball and get seen promptly</b> for swelling, locking, buckling, a limp, trouble bearing weight, or hip, groin or thigh pain.</p>
-<p>Get <a href="https://www.healio.com/news/pediatrics/20200526/aap-kids-can-benefit-from-resistance-training-with-proper-supervision">medical clearance before starting</a> resistance training. Go back to the doctor if knee trouble keeps returning or gets worse.</p>
+<details><summary>Five rules that matter most</summary><div class="in"><ol>
+<li>Finish every set feeling you could do 3–4 more clean reps.</li>
+<li>Check the knee during the session and again the next morning. The next morning decides what happens next.</li>
+<li>Set the rack’s safety arms before every bench press or barbell squat.</li>
+<li>Have an adult within earshot whenever you use the barbell. If nobody is, use the no-barbell option for that lift.</li>
+<li>When basketball goes up, lower-body training comes down until the knee has settled at the new level.</li></ol>
+<p><b>Chest pain, fainting or unusual breathlessness during exercise:</b> stop and get medical care promptly.</p>
+<h3>Rack safety</h3><ul>
+<li>Bench press: with the bar resting on your chest, the safety arms should sit just below that height. Test this with the empty bar before the first set.</li>
+<li>Barbell squat (Phase 2): set the arms just below the bar’s lowest position.</li>
+<li>Confirm the rack is fully unfolded and its pins are locked before loading.</li>
+<li>Load and unload both ends evenly. Follow the load limits in the rack’s manual, especially for the pulleys.</li>
+<li>For incline push-ups, lock the racked bar in its hooks at a height you cannot dislodge, and push against the side that presses it into the rack.</li>
+<li>The bar and pulleys share the same plates, so finish the barbell lift before loading the cable.</li></ul></div></details>
+<details><summary>Green, yellow or red: the knee check</summary><div class="in">
+<p>Compare the knee with its own normal, and let the next morning settle any doubt. This is a training guide, not a medical assessment. A clinician’s limits override it.</p>
 <div data-t="knee"></div>
-<h3>Setup</h3><ul>
-<li>Confirm the rack is anchored to the manufacturer’s instructions before loading it.</li>
-<li>Bench press: set the safety arms so the bar rests on them just below chest height, then test that with the empty bar. If they can’t be set to catch it, do incline push-ups instead.</li>
-<li>Have an adult nearby when you use the barbell, and have a qualified coach check your form in person at least once if you can.</li>
-<li>Allow room to load both ends of the 7 ft bar, and check that it clears the ceiling when pressed overhead.</li>
-<li>Before running or jumping, check that the court is dry, level, and free of cracks and loose grit, with clear space around it.</li></ul>
-</div></details>
-<details><summary>Terms used in the workouts</summary><div class="in"><ul>
-<li><b>RIR (reps in reserve):</b> how many more good reps you could have done. RIR 3 means you stopped with three left.</li>
-<li><b>Effort 1–10:</b> 3–4 is easy and you can speak in full sentences. 6 is a few words at a time. 8 or more is hard.</li>
-<li><b>Bracing:</b> tightening your midsection as if about to be poked, while still breathing.</li>
-<li><b>Hinge:</b> bending by pushing your hips back with a flat back, rather than by bending your knees.</li></ul></div></details>
-<details><summary>The three phases and when to move on</summary><div class="in">
-<p>Strength, movement control and aerobic fitness come first because speed, jumping and hard conditioning build on them.</p>
-<div data-t="phases"></div>
-<p>If the knee flares up, stay in Phase 1. You can keep progressing the upper body, trunk and aerobic work.</p>
-<h3>Checks before Phase 2</h3><ul data-c="2"></ul><h3>Checks before Phase 3</h3><ul data-c="3"></ul>
-<p>Except for medical clearance, these checks are coaching judgment, not validated cutoffs.</p></div></details>
-<details><summary>When to add weight</summary><div class="in">
-<p>Add reps first, then weight, and sets last. Change only one of them at a time.</p><ol>
-<li>Stay at one weight until every set reaches the top of the rep range at RIR 3 with good form, in two sessions in a row.</li>
-<li>Move to the next weight and return to the bottom of the range.</li>
-<li>If you can’t reach the bottom of the range at RIR 2 or more, go back down and add 1–2 reps per set beyond the old range first.</li>
-<li>Add a set only if progress has stalled for 3 weeks while sleep and recovery are good. The limit is 4 sets.</li></ol>
-<p>With pairs of 10, 15 and 25 lb plates, the bar can be loaded to 45, 65, 75, 95, 115, 125 or 145 lb. Guidance for young lifters suggests <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3445252">increases of 5–10%</a>, so 45 to 65 lb is a large step. Pairs of 2.5 lb and 5 lb plates would be the most useful cheap purchase.</p>
+<h3>If discomfort rises during a session</h3><ol><li>Stop the set.</li><li>Reduce depth or load and try a few reps.</li><li>If it is still above your usual level, switch to the alternative.</li><li>If that hurts too, finish with upper-body and trunk work only.</li></ol>
+<h3>Contact the doctor if</h3><ul><li>yellow lasts more than a week despite reducing load</li><li>pain appears at rest or wakes you at night</li><li>stairs, walking or sitting become harder</li><li>there was a specific injury, a pop, or the knee is hot, red or accompanied by fever</li></ul>
+<p><b>Get same-day care</b> if you cannot bear weight, the knee is visibly deformed, or it is hot and swollen with fever.</p>
+<h3>Keep a log</h3><p>Write down the date, activity, minutes × effort, and the knee before, during and the next morning, from 0 (nothing) to 10 (worst imaginable). Use the number to see your own trend, not as a pass mark. Two or three weeks of the log is more useful to a clinician than memory.</p></div></details>
+<details><summary>How to read the workouts</summary><div class="in"><ul>
+<li><b>2 × 8</b> means two sets of eight repetitions.</li>
+<li><b>RIR (reps in reserve)</b> is how many more good reps you could have done. It is <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7785525">often misjudged</a>, so treat it as a rough guide and stop any set when technique changes.</li>
+<li><b>Knee check</b> means the exercise depends on the green, yellow and red rules.</li>
+<li><b>Adult nearby</b> means use the substitute if nobody is within earshot.</li></ul>
+<h3>Choosing the first weight</h3><p>Barbell lifts start with the empty bar, about 45 lb. The landmine press starts with no plate. For cables, start with one 10 lb plate per pulley and add the next size until a set of 10 leaves about 3 in reserve. The number on the plate may not equal the force you feel, so write down the setup and compare only with yourself.</p>
+<h3>Short on time</h3><p>Do the first three exercises, one set fewer if needed. A 25-minute session done every week beats a perfect one done occasionally.</p></div></details>
+<details><summary>The week, and missed days</summary><div class="in"><div data-t="week"></div>
+<p><b>If you miss a day:</b> skip it or move it one day, keeping a day between lifting sessions. Never combine two sessions. In a week with only two slots, do Monday and Wednesday.</p></div></details>
+<details><summary>When to add reps, sets and weight</summary><div class="in">
+<p>Add repetitions first, then sets, then weight. Change one of them at a time per exercise.</p><ol>
+<li>Stay at the starting dose until technique looks the same on every rep for two sessions.</li>
+<li>Add 1–2 reps per set until you reach 12.</li>
+<li>Add a third set and drop back to 8 reps. Build to 12 again.</li>
+<li>Increase weight when all sets reach the top of the range with at least 2–3 RIR in two sessions running. Restart at 6–8 reps.</li></ol>
+<p><b>Barbell jumps are large.</b> With pairs of 10, 15 and 25 lb plates, a 45 lb bar loads to 45, 65, 75, 95, 115, 125 or 145 lb. Go to 3 × 15 before moving from 45 to 65 lb. If 65 lb allows fewer than 6 clean reps, return to 45 lb. Pairs of 2.5 lb and 5 lb plates would be the most useful cheap purchase, but they are not required.</p>
+<p><b>Knee-loading exercises</b> follow the same steps, with two extra conditions: the knee has been green the last two times, and basketball has not just increased.</p>
 <div data-t="ladder"></div>
-<p><b>Conditioning:</b> add 2–5 minutes to the Wednesday walk every 1–2 weeks until it reaches 30 minutes. After that, walk faster. Running starts in Phase 2.</p></div></details>
+<h3>Conditioning</h3><ul><li>Build Saturday from five to seven brisk intervals.</li><li>Lengthen brisk blocks to 3 and then 4 minutes, keeping the total under 40 minutes.</li><li>Build Friday from 6 to 10 rounds.</li><li>Try jogging only after brisk walking stays green for several weeks and a clinician agrees. Start with 30 s jog, 90 s walk.</li></ul>
+<h3>Hold, or step back</h3><ul><li>Hold when sleep is poor, exams pile up, basketball rises or technique varies.</li><li>Step back one level when form breaks down, reps fall for two sessions in a row or the knee turns yellow.</li><li>After a week off, resume with one fewer set. After two or more weeks, restart at the Phase 1 dose and build back faster if it feels easy.</li></ul></div></details>
 <details><summary>Fitting in basketball</summary><div class="in">
-<p>Start with Saturday’s 20 minutes plus up to two extra 15–20 minute skill sessions.</p>
-<div data-t="ball"></div><ul>
-<li><b>Best days:</b> put extra skill work on Monday or Wednesday after training, so recovery days stay easy.</li>
-<li><b>Order:</b> in Phases 2 and 3, do speed or jumping first, then skills, then conditioning.</li>
-<li><b>Hard games count as conditioning.</b> If you play one, drop that week’s interval work.</li>
-<li><b>When lifting and basketball compete,</b> cut accessory exercises and circuit rounds first.</li>
-<li><b>Track the combined load.</b> After each session, multiply minutes by effort (1–10). A 45-minute lift at effort 6 scores 270. Add up the week and avoid sudden jumps. This is a common coaching tool, not a precise injury predictor.</li></ul></div></details>
-<details><summary>Recovery and warning signs</summary><div class="in">
-<p>Aim for <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308">8–10 hours</a> of sleep, the recommendation for ages 13–18. If you get less, move bedtime 15–20 minutes earlier each week until you reach at least 8.</p>
-<p>Eat regular meals with a protein source, carbohydrates, and fruit or vegetables, and drink water around training. Don’t cut food sharply while starting this program.</p>
-<h3>Quick check before training</h3>
-<p>The warning signs are poor sleep, heavy soreness, low motivation and an unusually hard warm-up.</p>
-<div data-t="ready"></div><ul>
-<li><b>Too much stress overall:</b> performance falling for two sessions, soreness beyond 72 hours, worsening sleep, or irritability lasting a week. Cut sets by about half for a week.</li>
-<li><b>Planned easier week:</b> every sixth week, keep the weights the same, do about half the sets, and skip intervals.</li>
-<li><b>Session times</b> include the warm-up, rest, plate changes and cooldown. In Phase 1 the low end fits weeks 1–2, and Wednesday grows as the walk builds from 15 to 30 minutes.</li>
-<li><b>Missed sessions:</b> carry on with the next one and never double up. After two weeks off, restart at the week 1 set count.</li>
-<li><b>Persistent fatigue:</b> see a doctor if it lasts more than two weeks despite easier training.</li></ul>
-<p><b>Log after each session:</b> weight, reps, RIR, session effort, sleep hours, and knee symptoms during, after and the next morning.</p></div></details>
-<details><summary>Benchmarks</summary><div class="in">
-<p>Compare results only with your own earlier results, under the same conditions. Stop any test that causes knee discomfort. A skipped test is better than a painful result.</p>
-<div data-t="bench"></div></div></details>
-<details><summary>Why it is built this way, with sources</summary><div class="in"><ul>
-<li>In youth athletes, resistance training produced <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4941165">moderate gains in strength and jumping and small gains in sprinting and agility</a>.</li>
-<li>A meta-analysis found <a href="https://doaj.org/article/dc36ba7ccd994798964f66b93bd8f662">no significant strength difference</a> between training to failure and stopping short.</li>
-<li>Combining conditioning with lifting does not appear to limit maximal strength, but <a href="https://pubmed.ncbi.nlm.nih.gov/34757594/">explosive gains may suffer</a>, mainly when both are in one session.</li>
-<li>Basketball players average <a href="https://pubmed.ncbi.nlm.nih.gov/29039018/">about 85% of maximal heart rate</a> during live play in games.</li></ul>
-<p>Phase 1 deliberately underdevelops speed, power and agility while you build a base. Trunk flexion, extension and side bending start in Phase 2, with one light set a week.</p>
+<p>The knee responds to the total of squatting, walking, running, jumping and stopping. Going from occasional play to daily practice is a large load increase, so raise it with a doctor before starting.</p>
+<div data-t="ball"></div>
+<p><b>Track the load:</b> multiply minutes by effort out of 10. Sixty minutes at 5 is 300. Compare week to week with your own numbers; there is no universal safe limit. Note jumping-heavy days separately, since this score misses them.</p></div></details>
+<details><summary>Recovery and lighter weeks</summary><div class="in"><ul>
+<li><b>Sleep:</b> <a href="https://pubmed.ncbi.nlm.nih.gov/27250809/">8–10 hours</a> is recommended for ages 13–18. After a very short night, do one set of everything or move the session.</li>
+<li><b>Food and fluids:</b> eat regular meals with a protein source, and drink with training. Do not train hard on an empty stomach.</li>
+<li><b>Rest between sets:</b> take the full time listed. Rushing turns strength work into conditioning.</li>
+<li><b>Recovery days:</b> no session and no make-up conditioning. Ordinary walking is fine.</li>
+<li><b>Lighter weeks:</b> use one when the signs below appear, or about every fourth to sixth week if weeks have been hard. Keep the exercises and weights, and do half the sets.</li></ul>
+<h3>Signs the total load is too high</h3><div data-t="signs"></div></div></details>
+<details><summary>The four phases</summary><div class="in">
+<p>The daily workouts here are Phase 1. Move on when the conditions are met, not on a date. You can be in Phase 2 for upper-body lifting while still in Phase 1 for knee-loading work.</p>
+<div data-t="phases"></div>
+<h3>Readiness checks before Phase 3</h3><ul>
+<li>A doctor or physical therapist has specifically agreed to running and jumping progressions.</li><li>Loaded squats and split squats have been green for at least four straight weeks.</li><li>A brisk 30-minute walk causes no next-morning increase.</li><li>Stairs and daily life cause no symptoms.</li><li>Single-leg stand of 30 s and controlled split squats are similar on both sides.</li><li>Basketball workload has been steady for at least three weeks.</li></ul>
+<p>These checks are coaching judgment, not a validated clinical test, and do not replace the first item.</p>
+<h3>Long-term athletic pathway</h3><div data-t="path"></div>
+<p>Add one new demanding activity at a time, with full rest between efforts and a low count. Do not add one in the same week that basketball increases.</p></div></details>
+<details><summary>Tests to track progress</summary><div class="in">
+<p>Compare results with your own earlier ones. Skip any test in a yellow week. True one-rep-max testing is not needed.</p>
+<h3>Now: week 2, then every 6–8 weeks</h3><div data-t="tests"></div>
+<h3>Later: Phase 3, with clinician agreement</h3><div data-t="later"></div>
+<p>Repeat the later tests every 8–12 weeks at most.</p></div></details>
+<details><summary>Why it is built this way, with sources</summary><div class="in">
+<p>Strength, movement skill and an aerobic base come first, because speed, jumping and repeated efforts all depend on them. Speed, jumping, deceleration and agility are not trained in Phase 1.</p><ul>
+<li>Adding aerobic work <a href="https://pubmed.ncbi.nlm.nih.gov/34757594/">does not compromise maximal strength or muscle growth</a>, but may reduce explosive gains, especially in the same session.</li>
+<li>Training to failure adds fatigue <a href="https://doaj.org/article/dc36ba7ccd994798964f66b93bd8f662">without a clear strength benefit</a>, so it is left out.</li>
+<li>Two to three lifting sessions a week with 24–48 hours between them matches <a href="https://orthonebraska.com/wp-content/uploads/8.-Black-Strength-Training-for-Skeletally-Immature-Athletes.pdf">American Academy of Pediatrics guidance</a>, as summarized by OrthoNebraska.</li></ul>
 <h3>Sources</h3><ul>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3445252">Dahab and McCambridge, 2009, Sports Health 1(3):223–226</a>. Starting sets, reps, supervision and load increases.</li>
-<li><a href="https://www.healio.com/news/pediatrics/20200526/aap-kids-can-benefit-from-resistance-training-with-proper-supervision">Healio, 2020, summary of the American Academy of Pediatrics report by Stricker and colleagues</a>. Medical check, technique and supervision.</li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4941165">Lesinski, Prieske and Granacher, 2016, systematic review and meta-analysis</a>. Strength training in youth athletes.</li>
-<li><a href="https://doaj.org/article/dc36ba7ccd994798964f66b93bd8f662">Grgic and colleagues, 2022, Journal of Sport and Health Science</a>. Stopping short of failure.</li>
-<li><a href="https://pubmed.ncbi.nlm.nih.gov/34757594/">Schumann and colleagues, 2022, Sports Medicine 52:601–612</a>. Combining lifting and conditioning, in adults.</li>
-<li><a href="https://pubmed.ncbi.nlm.nih.gov/29039018/">Stojanović and colleagues, 2018, Sports Medicine 48(1):111–135</a>. Physical demands of basketball.</li>
-<li><a href="https://www.pubmed.gov/34972488/">SHRed Injuries Basketball study, 2022, JOSPT 52(1):40–48</a>. Neuromuscular warm-ups, linked to 36% lower ankle and knee injury rates in youth teams. The study was quasi-experimental, and this plan’s warm-ups are not that exact program.</li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308">Paruthi and colleagues, 2016, Journal of Clinical Sleep Medicine 12(6):785–786</a>. Sleep recommendation.</li></ul>
-<p>Most of these were checked as abstracts or summaries, not full papers. Several of the meta-analyses mainly studied adults, healthy youth or trained athletes, so they support the general approach and can’t predict your exact results.</p>
-<p><b>Limited evidence or coaching judgment:</b> exact phase lengths, readiness checks, weekly jump limits, the timing of easier weeks, and how to split time between qualities.</p></div></details>
+<li><a href="https://www.pubmed.gov/32457216/">Stricker and colleagues, Pediatrics, 2020</a>. Youth lifting: supervision, technique first, light start, small increases. Read through summaries by <a href="https://www.healio.com/news/pediatrics/20200526/aap-kids-can-benefit-from-resistance-training-with-proper-supervision">Healio</a> and OrthoNebraska.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/34757594/">Schumann and colleagues, Sports Medicine, 2022</a>. Combining conditioning and strength.</li>
+<li><a href="https://doaj.org/article/dc36ba7ccd994798964f66b93bd8f662">Grgic and colleagues, Journal of Sport and Health Science, 2022</a>. Avoiding failure.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7785525">Armes and colleagues, Frontiers in Psychology, 2020</a>. Limits of judging reps in reserve; participants were experienced lifters.</li>
+<li><a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0229212">Petway and colleagues, PLoS One, 2020</a>. Basketball demands; notes few youth studies and male-only data.</li>
+<li><a href="https://www.pubmed.gov/34972488/">Emery and colleagues, SHRed Injuries Basketball, 2022</a>. Balance and strength preparation, associated with 36% fewer ankle and knee injuries in youth teams. The study was quasi-experimental, and this warm-up is not the same program.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/27250809/">Paruthi and colleagues, Journal of Clinical Sleep Medicine, 2016</a>. Sleep target.</li></ul>
+<p>Most were read as abstracts or summaries. Exact sets, session layout, knee-check rules and phase conditions are coaching judgment informed by these sources, not protocols taken from them.</p></div></details>
 </div></section>
 </div>
 <footer><div class="wrap"><div><a href="calendar.html">Earlier workout calendar, 2027–2029</a></div></div></footer></main>
@@ -262,7 +270,7 @@ void main(){
  vA=(clamp(glowH,.05,1.7)*.8*uW.x+(.18+.7*front)*core*uW.y+(.2+.95*front)*aEx.y*1.1*solid*uW.z+mid*.25)*tw+ring*.7;
  gl_PointSize=(1.6+s*2.4)*uPix*7./z*uAt.z;
  if(uHalo>.5){gl_PointSize*=12.;vA*=.05;} // soft glow around the cloud
-}`,FS=`precision mediump float;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=min(1.,smoothstep(.5,.0,d)*vA);gl_FragColor=vec4(vec3(a),a);}`;
+}`,FS=`precision mediump float;varying float vA;uniform vec3 uTint;void main(){float d=length(gl_PointCoord-.5);float a=min(1.,smoothstep(.5,.0,d)*vA);gl_FragColor=vec4(uTint*a,a);}`;
 // Stars fly toward you and stretch into lines at speed
 const SV=`attribute vec4 aStar;uniform vec2 uAsp;uniform float uFly,uStreak,uPix;varying float vA;
 void main(){float z=mod(aStar.z+uFly,30.);float near=smoothstep(0.,7.,z)*(1.-smoothstep(25.,30.,z));z=max(.3,30.-z+aStar.w*uStreak);
@@ -272,11 +280,13 @@ const make=(v,f,un)=>{const pr=gl.createProgram();for(const[t,c]of[[gl.VERTEX_SH
  gl.linkProgram(pr);return{pr,U:Object.fromEntries(un.map(n=>[n,gl.getUniformLocation(pr,n)])),A:[]}};
 const add=(P,n,d,c)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);P.A.push([gl.getAttribLocation(P.pr,n),b,c])};
 const use=P=>{gl.useProgram(P.pr);for(let i=0;i<4;i++)gl.disableVertexAttribArray(i);for(const[l,b,c]of P.A){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,0,0)}};
-const C=make(VS,FS,['uW','uAt','uAsp','uPtr','uT','uPix','uWave','uKick','uHalo']);add(C,'aHole',hole,3);add(C,'aGal',gal,3);add(C,'aBall',ball,3);add(C,'aEx',ex,3);
+const C=make(VS,FS,['uW','uAt','uAsp','uPtr','uT','uPix','uWave','uKick','uHalo','uTint']);add(C,'aHole',hole,3);add(C,'aGal',gal,3);add(C,'aBall',ball,3);add(C,'aEx',ex,3);
 const star=new Float32Array(S*8);for(let i=0;i<S;i++){const x=(rnd()-.5)*34,y=(rnd()-.5)*24,z=rnd()*30;star.set([x,y,z,0,x,y,z,1],i*8)}
 const K=make(SV,SF,['uAsp','uFly','uStreak','uPix']);add(K,'aStar',star,4);
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR);
-let W,Hh,k,goal=[0,0],act=null,last=0,time=2,fly=0,warp=0,push=0,since=9,landed=9,y0=scrollY,ptr=[0,0],aim=[0,0];
+let W,Hh,k,goal=[0,0],act=null,last=0,time=2,fly=0,warp=0,push=0,since=9,landed=9,y0=scrollY,ptr=[0,0],aim=[0,0],tint=[1,1,1],hue=[1,1,1];
+// White while the knee is green; the light itself warns on yellow and red
+const HUES={green:[1,1,1],yellow:[1,.76,.3],red:[1,.3,.27]};
 const size=()=>{k=Math.min(devicePixelRatio||1,small?2:1.75);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*k;cv.height=Hh*k;gl.viewport(0,0,cv.width,cv.height)};
 const sm=(v,a,b)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t;
 const wk=document.getElementById('workout'),gd=document.getElementById('guide');
@@ -296,6 +306,7 @@ function draw(now){
  use(K);gl.uniform2f(K.U.uAsp,1/asp,1);gl.uniform1f(K.U.uFly,fly);gl.uniform1f(K.U.uStreak,warp*9);gl.uniform1f(K.U.uPix,k);
  if(warp>.02)gl.drawArrays(gl.LINES,0,S*2);gl.drawArrays(gl.POINTS,0,S*2);
  use(C);const U=C.U;gl.uniform3fv(U.uW,w);gl.uniform3fv(U.uAt,at);gl.uniform2f(U.uAsp,1/asp,1);gl.uniform2fv(U.uPtr,ptr);gl.uniform1f(U.uT,time);gl.uniform1f(U.uPix,k);
+ tint=tint.map((v,i)=>mix(v,hue[i],still?1:1-Math.exp(-dt*4)));gl.uniform3fv(U.uTint,tint);
  gl.uniform1f(U.uWave,since*4.2);gl.uniform1f(U.uKick,Math.exp(-since*1.5));
  gl.uniform1f(U.uHalo,1);gl.drawArrays(gl.POINTS,0,N/9|0);gl.uniform1f(U.uHalo,0);gl.drawArrays(gl.POINTS,0,N);
  if(!still)requestAnimationFrame(draw)}
@@ -304,171 +315,131 @@ const again=()=>{measure();if(still)requestAnimationFrame(draw)};
 addEventListener('scroll',again,{passive:true});
 new ResizeObserver(()=>{size();again()}).observe(cv);new ResizeObserver(again).observe(document.body);
 if(!still){addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim=[e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2]});window.burst=()=>{since=0;push=1}}
+window.skyTint=k=>{hue=HUES[k];if(still)requestAnimationFrame(draw)};
 requestAnimationFrame(draw);
 }}
 </script>
 <script>
 {
 const $=i=>document.getElementById(i);
-// Exercise: n name, s sets (0 = no sets), r reps/amount, rest, p purpose, t technique, w swap.
-// Flags: k loads the knee (dropped when sore), leg 2 sets in weeks 1–2 of Phase 2, iv intervals (skipped in easier weeks),
-// rir fixed intensity text, fix sets never change with the week
-const P1A=[
-{n:'Bench press',s:3,r:'8–12',rest:'2 min',p:'Horizontal push strength',t:'Feet flat, shoulder blades back, bar to mid-chest',w:'Incline push-up, hands on the racked bar'},
-{n:'Seated cable row',s:3,r:'8–12',rest:'90 sec',p:'Horizontal pull and posture',t:'Sit tall, pull elbows back, don’t lean',w:'One-arm cable row'},
-{n:'Romanian deadlift, 45–65 lb',s:2,r:'8',rest:'2 min',p:'Learn the hinge',t:'Bar close to thighs, hips back, flat back, stop at mid-shin or sooner',w:'Hinge with a broomstick'},
-{n:'Glute bridge',s:2,r:'10–12',rest:'60 sec',p:'Hip strength without a squat',t:'Pause 2 sec at the top, ribs down',w:'Shorter range',sore:1},
-{n:'Dead bug',s:2,r:'6 per side',rest:'60 sec',p:'Trunk control',t:'Low back stays gently on the floor, move slowly',w:'Move legs only'}];
-const P1B=[
-{n:'Standing overhead press',s:3,r:'6–10',rest:'2 min',p:'Vertical push strength',t:'Squeeze glutes, ribs down, bar travels close to the face',w:'One-arm cable press'},
-{n:'Lat pulldown',s:3,r:'8–12',rest:'90 sec',p:'Vertical pull strength',t:'Pull to upper chest, no swinging',w:'One-arm pulldown'},
-{n:'Incline push-up',s:2,r:'8–15',rest:'90 sec',p:'Pushing endurance and trunk control',t:'Straight line from head to heels',w:'Raise the hands higher'},
-{n:'Romanian deadlift, light',s:2,r:'8',rest:'2 min',p:'Second hinge practice',t:'Same as Monday, never heavier',w:'Hinge with a broomstick',sore:1},
-'ALT',
-{n:'One-sided plate carry, 10–25 lb',s:2,r:'30 sec per side',rest:'60 sec',p:'Grip, posture and walking under load',t:'Walk tall, no leaning',w:'Stand and hold'}].map(e=>e==='ALT'?{ph1:1}:e);
-// Rotation work alternates by week: odd weeks press, even weeks rotation
-const ALT=(rest,press={})=>({alt:[{n:'Cable anti-rotation press',s:2,r:'8 per side',rest,p:'Resist twisting under contact',t:'Stand side-on, press out, hold 2 sec',w:'Lighter load',...press},
-{n:'Light cable rotation',s:2,r:'8 per side',rest,rir:'RIR 4',p:'Turn with control',t:'Cable at chest height, stand side-on, and turn through the hips and upper back together. Let the back foot pivot so the knee does not twist',w:'Lighter load'}]});
-// One light trunk set a week, in a three-week cycle
-const TRUNK={alt:[{n:'Cable crunch',s:1,r:'10–12',t:'Move slowly and stop if your back hurts. Stand or sit rather than kneel if kneeling bothers the knee',p:'Trunk flexion'},
-{n:'Back extension, face down on the floor',s:1,r:'10–12',t:'Lift the chest only slightly. Move slowly and stop if your back hurts',p:'Trunk extension'},
-{n:'Side bend with a 10 lb plate',s:1,r:'10 per side',t:'Move slowly and stop if your back hurts',p:'Side bending'}].map(e=>({...e,rir:'RIR 4',trunk:1}))};
-const THROW={n:'Chest pass throws',s:3,r:'5',rest:'45 sec',fix:1,p:'Upper-body power',t:'Throw a basketball at a solid wall. Stand tall with feet planted, brace, and throw fast with clean form. Stop the set when the throws slow down',w:'Passes to a partner'};
-const HOLD={n:'Lunge hold',s:2,r:'15–20 sec per side',rest:'60 sec',rir:'effort 5',t:'Lower only to a pain-free depth and hold the rack for balance. Build to 30 sec before going deeper'};
-const SIT=wk=>({n:'Sit to a high bench',s:2,r:'8',rest:'90 sec',rir:wk<3?'bodyweight':'RIR 4',t:wk<3?'Slow and pain-free':'Slow and pain-free. Use the empty bar inside the safety arms if the knee has stayed quiet'});
-const WALL={n:'Wall sit',s:3,sr:'2–3',r:'20–30 sec',rest:'90 sec',rir:'effort 5',t:'Use a knee angle that causes no discomfort'};
-const L2={rir:'RIR 3',leg:1},U2={rir:'RIR 2–3'},R3={rir:'RIR 2'};
-const WARM2='5 min easy movement, then hinges, bench-height squats, calf raises and slow slides.',LIFT2=' Add 2–3 lighter sets before squats and deadlifts.';
-const CA='Easy walk, then a chest stretch in a doorway, 30 sec per side.',CB='Easy walk, then a lat stretch holding the rack, 30 sec per side.',CC='3 min easy walk.';
-const PLAN={
-1:{name:'Foundation',when:'At least 4 weeks',days:{
- 1:{l:'Lift A',t:'Strength A',m:'45–55 min, moderate',lift:1,warm:'7 min. Walk or march 3 min, then 8 each of arm circles, wall slides, bodyweight hinges and glute bridges. Finish with one light set each of bench press and row.',cool:'3 min. '+CA,ex:P1A},
- 3:{l:'Cardio',t:'Aerobic, balance and mobility',m:'35–50 min, low',warm:'4 min. Start the walk slowly, then do 8 ankle rocks and 8 leg swings per side.',cool:'The last 3 min of easy movement is enough.',ex:[
-  {n:'Brisk walk on a smooth, level route',s:0,r:'15 min, building to 30',rir:'effort 3–4',p:'Aerobic base and faster recovery between plays',w:'Shorter walks, or cycling or swimming if available and pain-free'},
-  {n:'Single-leg stand near a wall',s:2,r:'20–30 sec per side',rest:'30 sec',rir:'easy',p:'Balance and ankle control',w:'Fingertips on the wall'},
-  {n:'Side plank',s:2,r:'15–25 sec per side',rest:'45 sec',rir:'RIR 2–3',p:'Lateral trunk strength',w:'Lean on a bench instead of the floor'},
-  {n:'Calf raise, holding support',s:2,r:'10–12',rest:'60 sec',rir:'RIR 3',p:'Lower-leg strength for running and jumping later',w:'Smaller range'},
-  {n:'Upper-back rotation, lying on your side',s:0,r:'6 per side',rir:'easy',p:'Upper-back mobility',w:'Seated rotation'}]},
- 5:{l:'Lift B',t:'Strength B',m:'45–50 min, moderate',lift:1,warm:'7 min. Walk or march 3 min, then 8 each of wall slides, incline push-ups and bodyweight hinges. Finish with one light set each of press and pulldown.',cool:'3 min. '+CB,ex:P1B.map(e=>e.ph1?ALT('60 sec',{rir:'RIR 4'}):e)},
- 6:{l:'Skills',t:'Skills and low-impact circuit',m:'45–50 min, low to moderate',warm:'6 min. Walk 2 min, 8 ankle rocks and 8 arm circles per side, then easy ball handling for 3 min.',cool:CC,ex:[THROW,
-  {n:'Basketball skills',s:0,r:'20 min',rir:'effort 3–4',t:'Form shooting, free throws, stationary ball handling and walking footwork. Keep both feet on the ground'},
-  {n:'Circuit',circuit:1,s:3,r:'4 stations',rest:'90 sec between rounds',rir:'effort 5–6',t:'Work 30 sec, rest 30 sec, then move on: light cable row, incline push-up, plate carry, then fast light cable punches, switching sides halfway. From week 5, you can raise the effort to 7 for the cable stations only'}]}}},
-2:{name:'Build',when:'About 8 weeks',days:{
- 1:{l:'Lift A',t:'Strength A',m:'55–60 min',lift:1,warm:WARM2+LIFT2,cool:CA,ex:[
-  {n:'Snap-down to a soft landing',s:2,r:'4',k:1,fix:1},{n:'Box squat',s:3,r:'6–8',rest:'2–3 min',k:1,...L2},{n:'Bench press',s:3,r:'6–10',rest:'2–3 min',...U2},{n:'Cable row',s:3,r:'8–12',rest:'60–90 sec',...U2},{n:'Dead bug',s:2,r:'8 per side',rest:'60–90 sec'}]},
- 3:{l:'Cardio',t:'Aerobic, balance and slides',m:'50–55 min',warm:WARM2,ex:[
-  {n:'Easy aerobic work',s:0,r:'25–30 min'},{n:'Balance',s:0,r:'Single-leg stand'},{n:'Side plank',s:2,r:'20–30 sec per side',rest:'60–90 sec'},{n:'One-sided carry',s:2,r:'30 sec per side',rest:'60–90 sec'},{n:'Slow defensive slides',s:3,r:'10 sec',t:'Stop under control',k:1},TRUNK]},
- 5:{l:'Lift B',t:'Strength B',m:'55–60 min',lift:1,warm:WARM2+LIFT2,cool:CB,ex:[
-  {n:'Romanian deadlift',s:3,r:'6–8',rest:'2–3 min',...L2},{n:'Overhead press',s:3,r:'6–10',rest:'2–3 min',...U2},{n:'Lat pulldown',s:3,r:'8–12',rest:'60–90 sec',...U2},{n:'Low step-up',s:2,r:'8 per side',rest:'60–90 sec',k:1,...L2},ALT('60–90 sec')]},
- 6:{l:'Speed',t:'Accelerations, skills and intervals',m:'50–55 min',warm:WARM2+' Before court work, build up over 3 easy accelerations.',ex:[
-  {n:'Accelerations on a safe surface',s:6,sr:'4–6',r:'5–10 yards',rest:'60–90 sec',rir:'about 70% speed',k:1,t:'If the court is shorter than about 20 yards end to end, use 5-yard starts so there is room to slow down'},{...THROW,rest:'60–90 sec'},{n:'Basketball skills',s:0,r:'20 min'},{n:'Intervals',s:6,r:'20 sec',rest:'60 sec easy between',rir:'effort 7',iv:1,t:'These can be brisk uphill walking or cable work. Skip them in a week with a hard game'}]}}},
-3:{name:'Athletic',when:'After the checks',days:{
- 1:{l:'Lift A',t:'Jumps and strength A',m:'55–60 min, leave 2 reps in reserve on lifts',lift:1,warm:WARM2+LIFT2,ex:[
-  {n:'Low box jump or vertical jump',s:4,r:'3',rest:'full rest',k:1,t:'Keep jumps to about 20–30 landings a week at first'},{n:'Squat',s:3,r:'5–6',k:1,...R3},{n:'Bench press',s:3,r:'5–8',rest:'75 sec',...R3,t:'Alternate sets with the row, with about 75 sec between them'},{n:'Row',s:3,r:'8',rest:'75 sec',...R3,t:'Alternate sets with the bench press'},ALT()]},
- 3:{l:'Cardio',t:'Aerobic and mobility, or easy skills',m:'50–55 min',ex:[{n:'Aerobic work and mobility, or skills at an easy pace',s:0,r:'25–30 min'},{n:'Side plank',s:2,r:'30 sec per side'},{n:'One-sided carry',s:2,r:'30 sec per side'},TRUNK]},
- 5:{l:'Lift B',t:'Power and strength B',m:'55–60 min, leave 2 reps in reserve on lifts',lift:1,warm:WARM2+LIFT2,ex:[
-  {n:'Fast incline push-up',s:3,r:'4'},{n:'Deadlift variation',s:3,r:'5',...R3},{n:'Overhead press',s:3,r:'5–8',...R3},{n:'Pulldown or assisted pull-up',s:3,r:'6–10',...R3},{n:'Split squat',s:2,r:'8 per side',k:1,...R3}]},
- 6:{l:'Speed',t:'Speed, cuts and game play',m:'55–60 min, longer with a game',warm:WARM2+' Before court work, build up over 3 easy accelerations.',ex:[
-  {n:'Starts',s:6,r:'10 yards',rest:'60–90 sec',k:1},{...THROW,rest:'',t:'Use a light medicine ball if available, or a basketball, against a solid wall. Throw fast with clean form and stop the set when the throws slow down'},{n:'Planned cuts, then partner-cued cuts',s:0,r:'6–8 total',k:1},{n:'Skills, or a game',s:0,r:'15 min',k:1,t:'Full-speed drills are fine. A game will usually take longer'},{n:'Repeated efforts',s:2,r:'(5 × 15 sec hard, 30 sec easy)',iv:1,k:1,t:'Skip after a hard game'}]}}}};
-const CHECKS={2:['The doctor’s sports clearance still stands, and there are no new or worsening knee symptoms.','At least 4 weeks of Phase 1 are done, with most sessions completed.','The knee has been quiet for 2 weeks, including the morning after training.','10 bodyweight squats to a bench cause no pain.','You can balance on each leg for 30 seconds and walk briskly for 30 minutes comfortably.'],
-3:['At least 8 weeks of Phase 2 are done without a knee setback.','Box squats and step-ups are controlled and pain-free on both legs.','5 low jumps in a row land quietly, with the knees in line with the toes.','You can stop from a 10-yard run at 80% under control and without pain.','A clinician has not restricted jumping, sprinting or cutting.']};
+// Exercise: n name, s sets (0 = none), r reps, rest, rir effort, p why, t technique, w alternative.
+// kc knee check, leg dropped on a red knee, alt used on a yellow knee, solo used with no adult nearby, iv intervals
+const PUSH={t:'Straight body, chest to bar, elbows about 45°. Raise the bar to make it easier'};
+const BRISK={n:'Walking intervals',s:5,r:'2 min brisk, 2 min easy',iv:1,kc:1,leg:1,p:'Aerobic base',t:'Brisk means you can speak in short sentences'};
+const WARM=['Brisk marching or walking, 3 minutes','Bodyweight hip hinge, 8 reps','Glute bridge, 10 reps','Ankle rocks, 8 per side','Bird dog, 5 per side (or dead bug if kneeling bothers the knee)','Arm circles and wall slides, 8 each'];
+const DAYPLAN={
+1:{l:'Lift A',t:'Strength A',about:'Squat, press and row. Moderate effort',m:'40–45',lift:1,easy:'Then do one easy set of 5–8 reps of the first exercise, and one of slow push-ups against the racked bar.',ex:[
+ {n:'Box squat to bench, bodyweight',s:2,r:'8',rest:'90 s',rir:'4 RIR',kc:1,leg:1,p:'Teaches squatting to a fixed depth',t:'Feet flat, sit back under control, touch lightly, stand',w:'Higher surface',alt:{n:'Glute bridge',t:'Pause at the top. Keep the ribs down',p:'Loads the hips with little knee stress'}},
+ {n:'Bench press, empty bar',s:2,r:'8',rest:'2 min',rir:'3–4 RIR',adult:1,p:'Simple main press that can be loaded for years',t:'Feet planted, shoulder blades back, bar to mid-chest, wrists over elbows. Safety arms set first',w:'Incline push-up on the racked bar',solo:{n:'Incline push-up on racked bar',p:'A press with no spotter needed',...PUSH}},
+ {n:'Seated cable row',s:2,r:'10',rest:'90 s',rir:'3 RIR',p:'Balances pressing without tiring the lower back',t:'Tall chest, pull elbows back, pause, return slowly',w:'One-arm standing cable row'},
+ {n:'Dead bug',s:2,r:'6 per side',rest:'45 s',rir:'Controlled',p:'Trunk control while the limbs move',t:'Lower back stays gently down, slow exhale',w:'Move legs only'},
+ {n:'Suitcase carry, one 25 lb plate',s:2,r:'30 s per side',rest:'45 s',rir:'Upright posture',leg:1,p:'Trunk, grip and posture under load',t:'Do not lean, take short steps',w:'Hold still if space is short'}]},
+3:{l:'Lift B',t:'Strength B',about:'Hinge, overhead angle and pulldown. Moderate effort',m:'40–45',lift:1,easy:'Then do one easy set of 5–8 reps of the first two exercises.',ex:[
+ {n:'Romanian deadlift, empty bar',s:2,r:'8',rest:'2 min',rir:'4 RIR',adult:1,leg:1,p:'Strengthens hips and hamstrings with less knee bend than squatting',t:'Start from the rack, not the floor. Soft knees, push hips back, bar close to legs, stop when the back wants to round',w:'Same movement hugging one plate',solo:{n:'Romanian deadlift hugging one plate',t:'Soft knees, push hips back, stop when the back wants to round'}},
+ {n:'Standing landmine press',s:2,r:'8 per side',rest:'75 s',rir:'3 RIR',p:'Gentler overhead angle than a strict press',t:'Start with no plate. Slight forward lean, ribs down, press up and forward. Stand rather than kneel',w:'One-arm standing cable press'},
+ {n:'Lat pulldown',s:2,r:'10',rest:'90 s',rir:'3 RIR',p:'Vertical pull that leads toward pull-ups',t:'Pull elbows to ribs, bar to upper chest, no swinging',w:'Straight-arm cable pulldown'},
+ {n:'Standing calf raise',s:2,r:'12',rest:'60 s',rir:'3 RIR',kc:1,leg:1,p:'Prepares calves and ankles for later running and landing',t:'Full height, pause, slow lowering',w:'Hold the rack for balance',alt:{n:'Standing calf raise, holding the rack',loads:1}},
+ {n:'Side plank, knees bent',s:2,r:'20 s per side',rest:'45 s',rir:'Stop before sagging',p:'Side-to-side trunk strength',t:'Shoulder over elbow, hips forward',w:'Shorter holds'}]},
+5:{l:'Lift C',t:'Strength C',about:'Single-leg, push-up and short intervals. Light to moderate effort',m:'40–45',lift:1,easy:'Then do one easy set of 5–8 reps of the first two exercises.',ex:[
+ {n:'Supported split squat, shallow',s:2,r:'6 per side',rest:'75 s',rir:'4 RIR',kc:1,leg:1,p:'Single-leg strength and balance without the impact of lunging',t:'Hold the rack, drop straight down a few inches, front foot flat',w:'Staggered-stance hinge holding a plate',alt:{n:'Staggered-stance hinge, holding a plate',t:'Push the hips back and keep the back flat',p:'Trains the legs mostly through the hips'}},
+ {n:'Incline push-up on racked bar',s:2,r:'8',rest:'90 s',rir:'3 RIR',p:'Second press of the week, with no spotter needed',...PUSH},
+ {n:'One-arm standing cable row',s:2,r:'10 per side',rest:'60 s',rir:'3 RIR',p:'Pulling plus rotation control',t:'Square hips, pull to the ribs',w:'Seated two-hand row'},
+ {n:'Pallof press',s:2,r:'8 per side',rest:'45 s',rir:'Controlled',p:'Resists rotation',t:'Press the cable straight out, hold 2 s, do not twist',w:'Lighter load'},
+ {n:'Shadow-boxing intervals',s:6,r:'20 s quick, 40 s easy',rir:'7 out of 10',iv:1,leg:1,p:'Raises heart rate with no jumping or running',t:'Stay light, hands fast, feet quiet',w:'Fast marching with strong arm drive'}]},
+6:{l:'Easy',t:'Easy conditioning',about:'Walking intervals, balance and mobility. Light effort',m:'30–40',lead:'Walk rather than run for now. If the sidewalk is wet, dark or uneven, march indoors in the same intervals.',ex:[
+ {n:'Warm-up walk',s:0,r:'5 min easy',leg:1,p:'Gradual start'},BRISK,
+ {n:'Easy walk',s:0,r:'3 min',leg:1,p:'Bring heart rate down'},
+ {n:'Single-leg stand',s:3,r:'20–30 s per side',leg:1,p:'Balance and ankle control'},
+ {n:'Mobility',s:1,r:'6–8 per side',leg:1,p:'Comfortable range for squatting and pressing',t:'Ankle rocks, standing hip-flexor stretch, upper-back rotation'}]}};
+const REST={2:'How does the knee feel this morning? It shows how Monday went.',4:'How does the knee feel this morning? It should be settled before Friday.',0:'Clear the fatigue before Monday.'};
 const T={
-knee:[['What happens','What to do'],['No knee discomfort during, after or the next morning','Continue as planned'],['Discomfort during an exercise','Stop the set. Try once with less range or load. If it still hurts, use the listed swap and leave that exercise out for the day'],['Discomfort later that day or the next morning','Skip knee-loading work until it settles, then restart at the last level that caused none'],['It comes back a second time','Stop leg and court work and contact a clinician']],
-phases:[['Phase','When','Main focus','Held back'],['1. Foundation','At least 4 weeks','Technique, upper-body strength, trunk control, easy aerobic work','Heavy squats, loaded lunges, sprints, jumps, hard cutting'],['2. Build','After the Phase 2 checks, about 8 weeks','Full-body strength, landing and braking skill, short accelerations','Maximal sprints, repeated jumping, reactive cutting'],['3. Athletic','After the Phase 3 checks','Power, speed, agility, repeated efforts','Maximal lifting and high-volume plyometrics']],
-ladder:[['Pattern','Easier','Main','Harder'],['Squat','Sit to a high bench','Box squat, then full squat','Front or back squat with more load'],['Hinge','Broomstick hinge','Romanian deadlift','Deadlift with the plates raised to a safe height'],['Single leg, Phase 2 onward','Low supported step-up','Step-up or split squat','Rear-foot-elevated split squat'],['Horizontal push','High incline push-up','Bench press','Heavier bench press, 5–8 reps'],['Vertical push','One-arm cable press','Overhead press','Heavier press, 5–8 reps'],['Pull','Light cable row or pulldown','Row and pulldown','Assisted, then full pull-up']],
-ball:[['Phase','Allowed','Wait'],['Phase 1','Form shooting, free throws, stationary dribbling, walking footwork, passing','Jump shots, running layups, defensive slides, games'],['Phase 2','Low jump shots, easy layups, controlled slides, half-speed drills, then short half-court play if cleared','Back-to-back days of hard play'],['Phase 3','Full-speed drills and games','Hard court work the day before heavy leg training']],
-ready:[['Sign','Adjustment'],['Normal soreness and energy','Train as planned'],['One warning sign','Drop one set per exercise'],['Two or more warning signs','Easy walk and mobility only'],['Illness with fever, or any emergency sign','No training']],
-bench:[['Test','How','When','Reading it'],['Bench press and row log','Best set of 8 at RIR 3 from normal training','Week 3, then every 6 weeks','More weight or reps at the same RIR is progress'],['Incline push-ups','Same hand height, stop at RIR 1 or when form slips','Week 3, then every 6 weeks','More clean reps'],['10-minute brisk walk','Same flat route at effort 5, note distance','Week 2, then every 6 weeks','More distance at the same effort'],['Single-leg stand','Up to 45 sec per side, near a wall','Week 1, then every 6 weeks','Longer and more even between sides'],['10-yard start','Best of 3 filmed runs, full rest, safe surface','Late Phase 2 if cleared, then every 8 weeks','Phone timing is rough, so ignore tiny changes'],['Vertical jump reach','Best of 3 against a wall mark, soft landings','Start of Phase 3 if cleared, then every 8 weeks','Higher reach with the same landing quality'],['5-10-5 yard shuttle','2 runs each way, full rest','Mid Phase 3 if cleared, then every 8 weeks','Faster and still controlled'],['Repeated 15-second efforts','5 court shuttles with 30 sec rest, count lengths','Mid Phase 3 if cleared, then every 8 weeks','Less drop-off from first to last']]};
+knee:[['Signal','What it looks like','What to do'],['Normal fatigue','Tired muscles, heavy breathing, gone within hours','Continue'],['Muscle soreness','Dull ache in thighs, hips or chest, often peaking 1–2 days later','Continue lightly; it should ease as you warm up'],['Green','Knee no worse than usual during training and back to its baseline next morning','Continue; progress if other conditions are met'],['Yellow','Clearly more discomfort than usual during training, or still raised next morning','Use the listed alternatives, cut knee-loading sets in half, hold all increases'],['Red','Sharp or rapidly rising pain, limping, swelling, locking, giving way, or cannot bear weight','Stop lower-body training and contact the doctor']],
+week:[['Day','Purpose','Knee loading','Time'],['Monday','Squat pattern, horizontal push and pull, trunk','Moderate','40–45 min'],['Wednesday','Hinge, overhead-angle push, vertical pull','Low','40–45 min'],['Friday','Single-leg strength, push-up, short hard intervals','Low to moderate','40–45 min'],['Saturday','Aerobic base, balance, mobility','Low','30–40 min'],['Tue, Thu, Sun','Recovery','None from this plan','None']],
+ladder:[['Movement','Easier','Phase 1','Next steps'],['Squat','Higher box','Box squat, bodyweight','Hold a 10, 15, then 25 lb plate, then empty-bar squat with safeties'],['Hinge','Hinge hugging a plate','Romanian deadlift, 45 lb','65, 75, 95 lb and up'],['Single leg','Staggered-stance hinge','Shallow supported split squat','Deeper, unsupported, holding plates, then low step-up'],['Horizontal push','Higher incline push-up','Incline push-up, 45 lb bench','Lower incline, then floor push-up; 65 lb bench'],['Vertical push','Cable press','Landmine press','Add one 10 lb plate; strict overhead press later'],['Vertical pull','Lighter pulldown','Pulldown','Heavier pulldown, slow-lowering pull-ups, then pull-ups'],['Trunk','Shorter holds','Dead bug, side plank, Pallof press','Longer lever, then more load']],
+ball:[['Situation','Change to training'],['Occasional, as usual','Run the plan as written'],['Starting daily practice, or a clear jump in amount','Hold all lower-body loads for two weeks; cut Monday and Friday knee-check lifts to one set'],['A hard day with lots of running or jumping','Next lifting session: keep upper body, replace knee-check lifts with their alternatives'],['Game or hard pickup on Friday or Saturday','Skip shadow-boxing or walking intervals'],['Several hard days in one week','Skip Saturday’s intervals; keep balance and mobility'],['Knee yellow or red','Follow the knee check, whichever activity caused it']],
+signs:[['Sign','Response'],['One bad day','Do the session with one fewer set'],['Two or more signs for a week: falling reps, poor sleep, unusual soreness, low motivation, a higher resting heart rate','Take a lighter week'],['Knee yellow twice in one week','Halve knee-loading work and pause Saturday intervals'],['No improvement after a lighter week, or feeling unwell','See the doctor']],
+phases:[['Phase','Main work','Conditions to enter'],['1. General preparation','Learn the basic lifts, build walking fitness, establish the knee’s normal response','Doctor’s current guidance allows it; no red-flag symptoms'],['2. Foundational strength','Three work sets, loaded squats and hinges, longer intervals, first landing-position practice','At least four consistent weeks; same technique on first and last rep; knee settled by the next morning after lower-body days; stable basketball load'],['3. Athletic development','Low jumps, short accelerations, controlled deceleration, lateral movement','Specific go-ahead from a doctor or physical therapist; the readiness checks below; a suitable surface'],['4. Basketball physical preparation','Repeated sprints with short recovery, reactive direction changes, higher-output jumping','Phase 3 work tolerated for several weeks alongside normal basketball; clinician agrees with the increase']],
+path:[['Quality','Prepare with first','Add when ready (Phase 3)'],['Landing','Box squats, single-leg balance, slow lowering','Step off a low step and hold the landing'],['Jumping','Landing control, loaded squats and hinges','Low jump onto a stable box, stepping down each time'],['Acceleration','Hinges, calf raises, brisk walking, fast marching','5–10 yard starts at moderate effort'],['Deceleration','Split squats, landing holds','Jog, then stop over several steps'],['Lateral movement','Side planks, lateral stepping','Short, slow shuffles before fast ones'],['Change of direction','All of the above','Planned turns at half speed before reactive ones'],['Upper-body power','Push-ups, presses, rows','Fast concentric landmine presses; this can start in Phase 2']],
+tests:[['Test','Measures','How to read it'],['Incline push-ups at a fixed bar height, stopping with about 2 left','Upper-body strength endurance','More clean reps at the same height'],['Training log: weight × reps at 3 RIR','Strength in each lift','More weight or reps at the same effort'],['Side plank, clean hold, up to 60 s','Trunk endurance','Longer, and similar on both sides'],['Single-leg stand, eyes open, up to 30 s','Balance','Steadier; similar sides'],['Phone video of 5 box squats and 5 hinges, front and side','Movement quality','Same shape on every rep'],['1-mile brisk walk time, with effort out of 10 (knee check)','Aerobic fitness','Faster at the same effort, or easier at the same time']],
+later:[['Test','Measures','Ready when'],['Standing vertical jump, best of 3','Lower-body power','Low jumps and landings are controlled and green'],['10-yard sprint, best of 3','Acceleration','Short accelerations tolerated; safe, dry surface'],['Simple timed shuttle with one turn','Planned change of direction','Controlled stopping and half-speed turns are green'],['Repeated short sprints, change from first to last','Repeated-effort capacity','Phase 4 only']]};
 document.querySelectorAll('[data-t]').forEach(e=>{const[h,...rows]=T[e.dataset.t];
  e.innerHTML=`<table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${h[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`});
-const list=p=>CHECKS[p].map(x=>`<li>${x}</li>`).join('');
-document.querySelectorAll('[data-c]').forEach(e=>e.innerHTML=list(e.dataset.c));
 
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ORDER=[1,2,3,4,5,6,0];
-// Phase and week are remembered on this device; knee, feel and short reset each visit
-const store={get(){try{return JSON.parse(localStorage.getItem('program'))||{}}catch{return{}}},set(v){try{localStorage.setItem('program',JSON.stringify(v))}catch{}}};
-const saved=store.get();
-const st={phase:PLAN[saved.phase]?saved.phase:1,week:({early:1,full:3,easy:6})[saved.week]??(Math.min(99,Math.max(1,saved.week|0))),easy:saved.week==='easy'||!!saved.easy,day:new Date().getDay(),knee:'ok',feel:0,short:false};
+const KNEE={green:'Green',yellow:'Yellow',red:'Red'};
+// Nothing is remembered between visits: the knee, supervision and basketball need a fresh answer each day
+const st={day:new Date().getDay(),knee:'green',adult:'yes',ball:'usual',feel:'',short:false};
 
+// Today's list after the knee, basketball and supervision rules
 function exercises(d){
- let ex=d.ex.map(e=>e.alt?e.alt[(st.week-1)%e.alt.length]:e);
- if(st.phase===1&&d.lift){
-  // Short version is the first three exercises of the plan's table, without the leg add-ons
-  if(st.short)ex=ex.slice(0,3);
-  else if(st.knee==='ok')ex=st.day===1?[ex[0],SIT(st.week),WALL,...ex.slice(1).filter(e=>!e.sore)]:ex.map(e=>e.sore?HOLD:e);
- }else{
-  if(st.knee==='sore')ex=ex.filter(e=>!e.k);
-  if(st.short)ex=d.lift?ex.slice(0,3):ex.filter(e=>!e.trunk);
- }
- return st.easy?ex.filter(e=>!e.iv):ex;
+ let ex=d.ex;
+ if(st.knee==='red')ex=ex.filter(e=>!e.leg);
+ if(st.ball==='game'||st.ball==='many'&&st.day===6)ex=ex.filter(e=>!e.iv);
+ ex=ex.map(e=>{
+  let x={...e};
+  const swap=e.kc&&(st.knee==='yellow'||st.ball==='hard'&&d.lift);
+  if(swap&&e.alt)x={...x,w:'',...e.alt,kc:e.alt.loads,was:e.n};
+  if(st.knee==='yellow'&&x.kc)x.halve=1; // still loads the knee, so half the sets
+  if(st.ball==='daily'&&x.kc&&d.lift&&st.day!==3)x.single=1;
+  if(e.adult&&st.adult==='no')x={...x,w:'',...e.solo,adult:0,was:e.n};
+  return x});
+ return st.short&&d.lift?ex.slice(0,3):ex;
 }
-// Sets as [fewest, most] after the week and feel adjustments
+// Sets as [fewest, most]
 function sets(e){
- let n=e.s,lo=e.sr?+e.sr.split('–')[0]:n;
- if(!n)return[0,0];
- if(st.week<3&&!e.fix&&(st.phase===1||st.phase===2&&e.leg))lo=n=Math.min(n,2);
- if(st.easy)lo=n=Math.max(1,Math.round(n/2));
- if(st.feel===1)lo=n=Math.max(1,n-1);
+ let n=e.s,lo=n;if(!n)return[0,0];
+ const half=()=>{lo=Math.max(1,Math.floor(lo/2));n=Math.max(1,Math.ceil(n/2))};
+ if(e.halve)half();
+ if(e.single)lo=n=1;
+ if(st.feel==='half'||st.feel==='one'&&e.iv){half();lo=n}
+ else if(st.feel==='one')lo=n=1;
+ else if(st.feel&&!e.iv)lo=n=Math.max(1,n-1);
  return[lo,n];
 }
 const range=([a,b])=>a===b?`${b}`:`${a}–${b}`;
-const setCount=e=>e.s?range(sets(e))+(e.circuit?(sets(e)[1]===1?' round, ':' rounds, '):' × '):'';
 const ticks=e=>{const[a,b]=sets(e);return b?`<div class="ticks" aria-hidden="true">${Array.from({length:b},(_,i)=>`<i style="--n:${i}"${i<a?'':' class="maybe"'}></i>`).join('')}</div>`:''};
-function row(e,d){
- const eff=e.rir||(st.phase===1&&d.lift?(st.week<3?'RIR 4':'RIR 3'):'');
- const more=[eff,e.rest&&(/between|full/.test(e.rest)?e.rest:'rest '+e.rest)].filter(Boolean).join(', ');
- const how=(e.t?`<p>${e.t}.</p>`:'')+(e.p?`<p>Purpose: ${e.p.toLowerCase()}.</p>`:'')+(e.w?`<p>Swap: ${e.w.toLowerCase()}.</p>`:'');
- return`<div class="ex"><h3>${e.n}</h3><div class="dose"><p class="sets${e.r.length>16?' long':''}">${setCount(e)}${e.r}</p>${ticks(e)}${more?`<p>${more[0].toUpperCase()+more.slice(1)}</p>`:''}</div>${how&&`<div>${how}</div>`}</div>`;
+const lower=x=>x.startsWith('Romanian')?x:x[0].toLowerCase()+x.slice(1);
+function row(e){
+ const more=[e.rir,e.rest&&'rest '+e.rest].filter(Boolean).join(', '),tags=[e.kc&&'Knee check',e.adult&&'Adult nearby'].filter(Boolean);
+ const how=(e.was?`<p class="was">In place of ${lower(e.was)}.</p>`:'')+(e.t?`<p>${e.t}.</p>`:'')+(e.p?`<p>Why: ${lower(e.p)}.</p>`:'')+(e.w?`<p>Alternative: ${lower(e.w)}.</p>`:'');
+ return`<div class="ex"><h3>${e.n}${tags.map(t=>` <span class="tag">${t}</span>`).join('')}</h3><div class="dose"><p class="sets${e.r.length>16?' long':''}">${e.s?range(sets(e))+' × ':''}${e.iv?`(${e.r})`:e.r}</p>${ticks(e)}${more?`<p>${more}</p>`:''}</div>${how&&`<div>${how}</div>`}</div>`;
 }
+const note=x=>`<div class="note">${x}</div>`;
+const RED='<b>Stop lower-body training and contact the doctor.</b> Get same-day care if you cannot bear weight, the knee is visibly deformed, or it is hot and swollen with fever.';
 function body(d){
- const note=s=>`<div class="note">${s}</div>`;
- if(st.feel===3)return'<div class="intro"><div><h2>No training today</h2>'+note('Stop and rest. Get emergency help for chest pain, fainting or severe breathlessness.')+'</div></div>';
- if(!d)return'<div class="intro"><div><h2>Rest and recover</h2>'+note(st.day===2?'An easy 10–20 minute walk is optional.':'Nothing to do today. Sleep, eat regular meals and let the training settle.')+'</div></div>';
- if(st.feel===2)return'<div class="intro"><div><h2>Easy walk and mobility only</h2>'+note('Two or more warning signs mean today’s session waits. Carry on with the next one and don’t double up.')+'</div></div>';
- const ex=exercises(d);let o='';
- if(st.phase>1)o+=note(`<b>Before you start Phase ${st.phase}, all of these should be true:</b><ul>${list(st.phase)}</ul>`);
- if(st.knee==='sore')o+=note((st.phase===1?(d.lift?'The leg work is swapped for a hinge or glute bridge. ':''):'Knee-loading exercises are left out. ')+'If anything still hurts, stop it for the day. If soreness has come back a second time, stop leg and court work and contact a clinician.');
- if(st.easy)o+=note('Easier week: same weights, about half the sets, no intervals.');
- const trunk=d.ex.some(e=>e.alt?.[0].trunk);
- if(d.lift||trunk)o+=`<label class="chk"><input type="checkbox" id="short" ${st.short?'checked':''}>Short on time (${trunk?'skip the trunk set':'first three exercises'})</label>`;
- o=(d.warm?`<h2>Warm-up</h2><p class="lead">${d.warm}</p>`:'<h2>Today’s session</h2>')+o;
- if(st.phase===1&&d.lift)o+='<p class="step">Start every barbell lift with the empty bar.</p>';
- o=`<div class="intro"><div>${o}</div></div><div class="glass list">`;
- o+=ex.length?ex.map(e=>row(e,d)).join(''):note('Nothing is left for today. Take an easy walk if it feels fine.');
- if(st.phase>1&&d.lift&&st.knee==='ok')o+='<p class="step"><b>Leg technique:</b> whole foot down, knees following the toes, controlled lowering, pain-free depth only.</p>';
- if(d.cool)o+=`<p class="step"><b>Cooldown:</b> ${d.cool}</p>`;
- o+='</div>';
- return o;
+ const wrap=x=>`<div class="intro"><div>${x}</div></div>`;
+ if(!d)return wrap('<h2>Rest and recover</h2>'+note(REST[st.day]+' Ordinary walking is fine.')+(st.knee==='red'?note(RED):st.knee==='yellow'?note('Yellow this morning means the next session uses the easier knee options. If it lasts more than a week, contact the doctor.'):''));
+ const ex=exercises(d),B={daily:'Hold all lower-body loads for two weeks'+(d.lift&&st.day!==3?', and do one set of the knee-check lift.':'.'),hard:d.lift?'Knee-check lifts are swapped for their alternatives today.':'',game:d.ex.some(e=>e.iv)?'Intervals are skipped. The game already supplied conditioning.':'',many:st.day===6?'Intervals are skipped. Keep balance and mobility.':''};
+ let n='';
+ if(st.knee==='red')n+=note(RED+(ex.length?' Only upper-body and trunk work is left below.':''));
+ if(st.knee==='yellow')n+=note('Yellow knee: easier options, half the knee-loading sets, and no increases today. If the easier option hurts too, finish with upper-body and trunk work only.');
+ if(B[st.ball]&&st.knee!=='red')n+=note(B[st.ball]);
+ if(st.feel)n+=note({less:'One fewer set today.',one:'One set of everything, or move the session to another day.',half:'Lighter week: same exercises and weights, half the sets.',back:'One fewer set while you ease back in.'}[st.feel]);
+ if(!ex.length)return wrap('<h2>No session today</h2>'+n);
+ const o=(d.lift?`<h2>Warm-up</h2><ol class="lead">${(st.knee==='red'?WARM.filter((_,i)=>i>3):WARM).map(x=>`<li>${x}</li>`).join('')}</ol>${st.knee==='red'?'':`<p class="step">${d.easy}</p>`}`:`<h2>Easy does it</h2><p class="lead">${d.lead}</p>`)+n
+  +(d.lift?`<label class="chk"><input type="checkbox" id="short" ${st.short?'checked':''}>Short on time (first three exercises)</label>`:'');
+ return wrap(o)+`<div class="glass list">${ex.map(row).join('')}<p class="step"><b>Cooldown, 3 minutes:</b> ${st.knee==='red'?'let your breathing settle, then stretch anything that feels tight if you like it.':'walk slowly until breathing settles, then stretch anything that feels tight if you like it.'} Check the knee again tomorrow morning.</p></div>`;
 }
 function render(){
- const P=PLAN[st.phase],d=P.days[st.day],now=new Date().getDay();
- $('phases').innerHTML=[1,2,3].map(p=>`<button data-v="${p}" aria-pressed="${p===st.phase}">Phase ${p}<b>${PLAN[p].name}</b></button>`).join('');
- $('days').innerHTML=ORDER.map(i=>`<button data-v="${i}" class="${P.days[i]?'':'rest'}" aria-pressed="${i===st.day}" aria-label="${DAYS[i]}${i===now?', today':''}, ${P.days[i]?.t??'recovery'}">${DAYS[i].slice(0,3)}<small>${P.days[i]?.l??'Rest'}</small></button>`).join('');
+ const d=DAYPLAN[st.day],now=new Date().getDay();
+ $('knee').innerHTML=Object.entries(KNEE).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===st.knee}">Knee<b><i class="${k}"></i>${v}</b></button>`).join('');
+ $('days').innerHTML=ORDER.map(i=>`<button data-v="${i}" class="${DAYPLAN[i]?'':'rest'}" aria-pressed="${i===st.day}" aria-label="${DAYS[i]}${i===now?', today':''}, ${DAYPLAN[i]?.t??'recovery'}">${DAYS[i].slice(0,3)}<small>${DAYPLAN[i]?.l??'Rest'}</small></button>`).join('');
  const title=d?d.t:'Recovery day';
  if($('title').textContent!==title)$('title').innerHTML=title.split(' ').map((w,i)=>`<span class="w"><span style="--n:${i}">${w}</span></span>`).join(' ');
- const mins=d?.m.match(/^([\d–]+) min/)?.[1],about=(d?.m??'').replace(/^[\d–]+ min(, )?/,''),effort=/moderate|low/.test(about)?about+' effort':about;
- $('meta').textContent=[DAYS[st.day]+(st.day===now?' (today)':''),effort&&effort[0].toUpperCase()+effort.slice(1)].filter(Boolean).join('. ')+'.';
- const list=d&&st.feel<2?exercises(d):[],total=list.filter(e=>!e.circuit).map(sets).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]);
+ $('meta').textContent=DAYS[st.day]+(st.day===now?' (today)':'')+'.'+(d?` ${d.about}.`:'');
+ const list=d?exercises(d):[],total=list.filter(e=>!e.iv).map(sets).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]);
+ const asWritten=d&&!st.short&&!st.feel&&st.knee==='green'&&(st.ball==='usual'||list.length===d.ex.length);
  $('read').hidden=!list.length;
- $('read').innerHTML=[['Exercises',list.length],['Sets',total[1]?range(total):''],['Minutes',st.short||st.feel||st.easy?'':mins]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
- $('weekN').textContent='Week '+st.week;$('weekOf').textContent='Phase '+st.phase;$('wkDown').disabled=st.week<2;$('easy').checked=st.easy;
- $('knee').value=st.knee;$('feel').value=st.feel;
- $('panel').hidden=!d;$('start').hidden=!d;
+ $('read').innerHTML=[[d?.lift?'Exercises':'Blocks',list.length],['Sets',d?.lift&&range(total)],['Minutes',asWritten&&d.m]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+ for(const k of['adult','ball','feel'])$(k).value=st[k];
+ $('panel').hidden=!d;$('start').hidden=!d;$('adultL').hidden=!d?.ex.some(e=>e.adult);
  $('out').innerHTML=body(d);
-
- store.set({phase:st.phase,week:st.week,easy:st.easy});
+ window.skyTint?.(st.knee);
 }
-for(const[id,key]of[['phases','phase'],['days','day']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;
- // A new phase begins again at week 1
- if(key==='phase'&&+b.dataset.v!==st.phase){st.week=1;st.easy=false}
- st[key]=+b.dataset.v;render();window.burst?.();$(id).querySelector(`[data-v="${b.dataset.v}"]`).focus()};
-// Every sixth week is the planned easier one; the box can still be set by hand
-const toWeek=n=>{st.week=Math.min(99,Math.max(1,n));st.easy=st.week%6===0;render();window.burst?.()};
-$('wkDown').onclick=()=>toWeek(st.week-1);$('wkUp').onclick=()=>toWeek(st.week+1);
-$('easy').onchange=e=>{st.easy=e.target.checked;render()};
-$('knee').onchange=e=>{st.knee=e.target.value;render()};
-$('feel').onchange=e=>{st.feel=+e.target.value;render()};
-$('out').addEventListener('change',e=>{if(e.target.id==='short'){st.short=e.target.checked;render();$('short').focus()}});
+for(const[id,key]of[['knee','knee'],['days','day']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ st[key]=key==='day'?+b.dataset.v:b.dataset.v;render();window.burst?.();$(id).querySelector(`[data-v="${b.dataset.v}"]`).focus({preventScroll:true})};
+for(const k of['adult','ball','feel'])$(k).onchange=e=>{st[k]=e.target.value;render()};
+$('out').addEventListener('change',e=>{if(e.target.id==='short'){st.short=e.target.checked;render();$('short').focus({preventScroll:true})}});
 render();
 }
 </script></body></html>
